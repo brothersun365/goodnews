@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>말씀과함께 | 가톨릭 콘텐츠 통합 제작실</title><style>
+:root{--ink:#20372f;--muted:#64746c;--line:#dce5df;--green:#246650;--paper:#f4f6f2;--white:#fff;--warn:#a25024}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,'Malgun Gothic',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 15px;background:white;color:var(--ink);font-weight:650}button:hover{border-color:var(--green)}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--green)}header{background:#e3ebe3;border-bottom:1px solid var(--line)}.wrap{max-width:1100px;margin:auto;padding:30px 24px}.eyebrow{letter-spacing:2px;font-size:11px;font-weight:750;color:var(--green)}h1{font-size:32px;letter-spacing:-1.4px;line-height:1.2;margin:8px 0}h2{font-size:21px;letter-spacing:-.6px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0 13px}.muted,small{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}nav button.active{background:var(--green);color:white;border-color:var(--green)}section{display:none}section.active{display:block}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}label{display:block;font-weight:650;font-size:14px;margin:0 0 4px}input:not([type=checkbox]):not([type=color]),textarea,select{width:100%;background:#fbfcfa;border:1px solid #cbd8cf;border-radius:7px;padding:9px 10px;color:var(--ink)}input[type=color]{height:38px;width:100%;border:1px solid var(--line);border-radius:7px;background:white}textarea{resize:vertical;min-height:130px}input:focus,textarea:focus,select:focus{outline:2px solid #a4c9b7;outline-offset:1px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.status{font-size:13px;color:var(--muted)}.bad{color:var(--warn);font-weight:650}.good{color:var(--green);font-weight:650}.note{background:#f2f5f1;border-left:3px solid #82a895;padding:10px 13px;margin:12px 0;overflow-wrap:anywhere}.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{position:sticky;top:0;background:#edf2ed;font-size:13px;z-index:1}td:first-child{width:55px;white-space:nowrap}td input{min-width:190px}tr.missing td:first-child{color:var(--warn);font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ed;border-radius:8px;padding:13px;font:13px/1.55 Consolas,monospace;margin:8px 0}.code{white-space:pre;overflow:auto;max-height:380px;background:#20372f;color:#e8f0e8}.files{max-height:240px;overflow:auto;padding-left:22px;font-size:14px;overflow-wrap:anywhere}.right{float:right}.check{font-weight:400;display:flex;align-items:center;gap:8px;margin:10px 0}.preview{background:#eef2ee;border-radius:8px;padding:12px;display:flex;justify-content:center}canvas{display:block;max-width:100%;max-height:420px;object-fit:contain}.toast{position:fixed;bottom:18px;right:18px;max-width:calc(100% - 36px);background:#20372f;color:white;border-radius:8px;padding:12px 18px;display:none;z-index:10}footer{padding:0 24px 30px;text-align:center;color:var(--muted);font-size:12px}details{margin:12px 0}summary{cursor:pointer;font-weight:650} @media(max-width:700px){.wrap{padding:20px 13px}.panel{padding:15px}.grid,.three{grid-template-columns:1fr}h1{font-size:27px}nav button{flex:1 1 40%}}
+</style><style>.legacy .sub{font-size:14px;color:var(--muted);margin-top:4px}.legacy .tab{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:16px;padding:16px 18px;text-align:left;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(82,65,46,.03)}.legacy .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.legacy .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.legacy .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.legacy .card h2{font-size:18px;margin:0 0 6px}.legacy .card h3{font-size:15px;margin:0 0 8px}.legacy .hint{font-size:12px;color:var(--muted);line-height:1.65}.legacy .notice{padding:14px;border-radius:14px;background:#f4efe7;border:1px solid #e7ddcf;font-size:12px;line-height:1.7;margin-bottom:14px}.legacy .stepflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}.legacy .step{padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:12px;text-align:center}.legacy label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px;color:#5d554d}.legacy input,.legacy select,.legacy textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;font:inherit;color:var(--text);outline:none}.legacy textarea{min-height:160px;resize:vertical;line-height:1.58}.legacy input:focus,.legacy textarea:focus,.legacy select:focus{border-color:#b79a77;box-shadow:0 0 0 3px rgba(183,154,119,.12)}.legacy .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.legacy .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.legacy .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.legacy button{border:0;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer}.legacy .primary{background:var(--deep);color:#fff}.legacy .soft{background:var(--soft);color:#433a31}.legacy .green{background:var(--green);color:#486146}.legacy .purple{background:var(--purple);color:#5e5171}.legacy pre{white-space:pre-wrap;word-break:break-word;background:#26221f;color:#f8f5ef;border-radius:14px;padding:16px;max-height:540px;overflow:auto;font-size:12px;line-height:1.55}.legacy .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.legacy .stat{padding:12px;border-radius:14px;background:#faf7f2;border:1px solid var(--line)}.legacy .stat span{font-size:11px;color:var(--muted)}.legacy .stat b{display:block;font-size:20px;margin-top:4px}.legacy .pillbox{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.legacy .pill{padding:6px 9px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:#fff}.legacy .drop{border:1.5px dashed #cbbca9;border-radius:16px;padding:18px;text-align:center;background:#fbf8f3}.legacy .mini{font-size:11px;color:var(--muted)}.legacy .statusgrid{display:grid;gap:8px;margin-top:12px}.legacy .statusrow{display:grid;grid-template-columns:120px 150px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px}.legacy .statusrow .date{font-weight:800}.legacy .tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.legacy .tag.ok{background:#e8f2e7;color:#496449}.legacy .tag.warn{background:#f7edda;color:#7b6330}.legacy .tag.bad{background:#f6e2e2;color:#875050}.legacy .tag.ordinary{background:#e8f2e7;color:#496449}.legacy .tag.memorial{background:#f6edf7;color:#725578}.legacy .tag.feast{background:#f8eddf;color:#835f32}.legacy .tag.sunday{background:#e8eef8;color:#48617d}.legacy .tag.solemnity{background:#f6e4e4;color:#8a5050}.legacy .codehelp{padding:12px 14px;border-radius:12px;background:#f8f5ef;border:1px solid var(--line);font-size:12px;line-height:1.65}.legacy .previewbox{min-height:420px}.legacy .tinyarea{min-height:72px}.legacy .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.legacy details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#faf8f4}.legacy summary{cursor:pointer;font-size:12px;font-weight:800}.legacy .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.legacy .legend span{font-size:11px;color:var(--muted)}.legacy .categorybar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.legacy .catbtn{background:#fff;border:1px solid var(--line);color:#5d554d;padding:9px 12px}.legacy .catbtn.active{background:var(--deep);color:#fff;border-color:var(--deep)}.legacy .catbtn b{margin-left:5px}.legacy .manager-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);background:#faf8f4;border-radius:14px;margin-bottom:12px}.legacy .resultlist{display:grid;gap:8px}.legacy .resultitem{display:grid;grid-template-columns:30px 95px 92px minmax(260px,1fr) auto;gap:10px;align-items:center;padding:11px 12px;background:#fff;border:1px solid var(--line);border-radius:13px}.legacy .resultitem:hover{border-color:#cdbba6}.legacy .resultitem .rdate{font-weight:800;font-size:12px}.legacy .resultitem .rtitle{font-size:12px;line-height:1.4}.legacy .resultitem .rmeta{font-size:10px;color:var(--muted);margin-top:3px}.legacy .resultitem .ractions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.legacy .resultitem .ractions button{padding:7px 9px;font-size:11px}.legacy .checkone{width:17px;height:17px;accent-color:#5b5047}.legacy .selectedsummary{font-size:12px;color:var(--muted);margin:8px 0}.legacy .category-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.legacy .catstat{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px}.legacy .catstat span{font-size:10px;color:var(--muted)}.legacy .catstat b{display:block;font-size:19px;margin-top:3px}.legacy .source-status{margin-top:10px;padding:10px 12px;border-radius:12px;background:#faf7f2;border:1px solid var(--line);font-size:12px;line-height:1.6}.legacy .category-results{display:grid;gap:16px;margin-top:16px}.legacy .category-panel{border:1px solid var(--line);border-radius:18px;background:#fcfaf6;overflow:hidden}.legacy .category-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#f4efe7;border-bottom:1px solid var(--line)}.legacy .category-head h3{margin:0;font-size:16px}.legacy .category-head .count{font-size:12px;color:var(--muted)}.legacy .day-code-list{display:grid;gap:10px;padding:12px}.legacy .day-code-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}.legacy .day-code-top{display:grid;grid-template-columns:auto auto minmax(220px,1fr) auto;gap:10px;align-items:center}.legacy .day-code-title{min-width:0}.legacy .day-code-title b{font-size:13px}.legacy .day-code-title div{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.legacy .day-code-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.legacy .day-code-actions button{padding:7px 10px;font-size:11px}.legacy .day-code-card details{margin-top:10px}.legacy .day-code-card summary{cursor:pointer;font-size:12px;font-weight:700;color:#65594d}.legacy .day-code-pre{margin:9px 0 0;max-height:360px;overflow:auto;font-size:11px;line-height:1.5}.legacy .empty-cat{padding:16px;color:var(--muted);font-size:12px}
+:root{--bg:#f4f6f2;--panel:#fff;--text:#20372f;--accent:#246650;--deep:#246650;--soft:#edf2ed;--shadow:none;--purple:#ece7f3} .wrap{max-width:1250px} section{display:block} .work-section{display:none}.work-section.active{display:block} [hidden]{display:none!important} nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}nav button{text-align:left;padding:18px 15px;line-height:1.5}nav b{display:block;font-size:18px}nav small{display:block;font-weight:400;margin-top:4px}nav button.active small{color:#e2eee5}.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.steps button.current{background:#e3ebe3;border-color:#246650;color:#246650}.common-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.common-head h2{margin:4px 0}.month-controls{display:grid;grid-template-columns:120px 110px;gap:10px}.common p{margin:10px 0 0}.legacy .card{margin-bottom:12px;min-width:0}.legacy .hint,.legacy .mini{font-size:13px}.legacy .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legacy pre{white-space:pre-wrap;overflow-wrap:anywhere}.legacy .resultitem{grid-template-columns:30px 80px 80px minmax(0,1fr) auto}.legacy .category-panel{display:block}.legacy button.primary{background:#246650}.legacy .checkone{width:17px!important}.legacy [hidden]{display:none!important}.legacy .day-code-top{grid-template-columns:auto auto minmax(0,1fr) auto}.legacy .day-code-actions{flex-wrap:wrap}.legacy .source-status{overflow-wrap:anywhere} @media(max-width:900px){nav,.legacy .grid,.legacy .grid3,.legacy .row,.legacy .row3,.legacy .stepflow,.legacy .statusrow,.legacy .resultitem,.legacy .day-code-top{grid-template-columns:1fr}.legacy .category-stats,.legacy .stats{grid-template-columns:repeat(2,1fr)}.common-head{gap:10px}} </style><script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><style id="dreamy-rose-theme">
+/* DREAMY ROSE — workspace theme only; content and automation are unchanged. */
+:root {
+  --ink:#493345; --text:#493345; --muted:#80677a;
+  --line:#e9d5e3; --green:#985477; --accent:#985477; --deep:#995779;
+  --paper:#fff6fa; --bg:#fff6fa; --white:#fff; --panel:#fffcfe;
+  --soft:#f8e9f1; --purple:#eee6fa; --warn:#a2494b;
+  --shadow:0 10px 30px rgba(113,68,104,.07);
+}
+body {
+  background: radial-gradient(ellipse at 8% 0%,#ffe2ee 0,transparent 36%),
+              radial-gradient(ellipse at 98% 12%,#eae0ff 0,transparent 34%),
+              radial-gradient(ellipse at 70% 100%,#f9e6f1 0,transparent 42%), #fff8fb;
+  background-attachment:fixed;
+  font-family: 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  accent-color:#ab6c91;
+}
+header {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#fce2ee 0%,#fff0f5 45%,#eee3fc 100%);border-bottom:1px solid #e5cde1;}
+header::before {content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 40%,#fffdfa 0,transparent 23%),radial-gradient(ellipse at 70% -10%,#fff 0,transparent 28%),radial-gradient(ellipse at 100% 100%,#dbc6fa 0,transparent 42%);opacity:.8;}
+header::after {content:'✧  ·  ✦';position:absolute;z-index:-1;right:max(5%,calc((100vw - 1150px)/2));top:19px;letter-spacing:18px;color:#fff;opacity:.95;font-size:52px;text-shadow:0 0 16px #fff;pointer-events:none;}
+header .wrap{padding-top:35px;padding-bottom:27px;}
+.eyebrow{color:#9a5d83;letter-spacing:2.2px;font-size:11px;}
+h1{font-size:34px;letter-spacing:-1.65px;color:#6d3d60;font-weight:730;}
+h2{color:#704560;letter-spacing:-.65px;}
+h3{color:#77516c;}
+header .muted{color:#795d76;}
+header .actions{margin-bottom:0;}
+main.wrap{padding-top:24px;}
+.panel,.legacy .card{background:rgba(255,253,255,.96);border:1px solid #ead7e5;border-radius:18px;box-shadow:var(--shadow);}
+.panel{padding:24px;}
+.common{background:linear-gradient(110deg,#fffdfd,#fff6fa 63%,#f5edfc);border-color:#e8cfe1;}
+.common .eyebrow{font-size:11px;}
+nav{gap:14px;margin-bottom:20px;}
+nav button{min-height:92px;border-radius:17px;border:1px solid #e4cddd;background:linear-gradient(145deg,#fff,#fff0f7);box-shadow:0 5px 15px #9960870a;padding:18px 19px;}
+nav button:nth-child(2){background:linear-gradient(145deg,#fff,#f4edfc);border-color:#e3d3ed;}
+nav button:nth-child(3){background:linear-gradient(145deg,#fff,#fff2f0);border-color:#ead5de;}
+nav b{color:#774868;font-size:17px;}
+nav small{color:#886c82;}
+nav button.active{background:linear-gradient(120deg,#a65f88,#966591);color:#fff;border-color:#a06288;box-shadow:0 7px 20px #a0659140;}
+nav button.active b,nav button.active small{color:#fff;}
+button,.legacy button{background:#fff9fc;color:#774968;border:1px solid #e6cedf;border-radius:10px;transition:background .15s,border-color .15s,box-shadow .15s;}
+button:hover,.legacy button:hover{border-color:#b679a0;box-shadow:0 3px 10px #a66a9617;background:#f9eaf3;}
+button.primary,.legacy button.primary,.legacy .primary{background:linear-gradient(115deg,#a45f86,#935c87);border:1px solid #9d6087;color:#fff;box-shadow:0 3px 9px #a36b8f20;}
+button.primary:hover,.legacy button.primary:hover{background:linear-gradient(115deg,#924d76,#805078);}
+button:focus-visible,a:focus-visible,.legacy button:focus-visible{outline:3px solid #d4acd1;outline-offset:3px;}
+button:disabled{opacity:.48;box-shadow:none;}
+.steps{gap:7px;}
+.steps button{background:#fff8fc;color:#88637b;font-size:13px;}
+.steps button.current{background:#f2dce9;border-color:#b8799e;color:#784264;box-shadow:inset 0 -2px 0 #b8799e;}
+a{color:#925278;text-decoration-color:#c89eb8;text-underline-offset:3px;}
+label,.legacy label{color:#684c61;}
+input:not([type=checkbox]):not([type=color]),textarea,select,.legacy input:not([type=checkbox]):not([type=color]),.legacy select,.legacy textarea{background:#fffbfd;border:1px solid #e3cddd;color:var(--ink);border-radius:9px;}
+input::placeholder,textarea::placeholder{color:#a38c9d;}
+input:focus,textarea:focus,select:focus,.legacy input:focus,.legacy textarea:focus,.legacy select:focus{outline:2px solid #d5b0ce;outline-offset:1px;border-color:#bd87aa;box-shadow:none;}
+input[type=color]{border-color:#e5cedd;background:#fffafd;}
+.note,.legacy .notice,.legacy .codehelp,.legacy .source-status{background:#faf0f7;border:1px solid #ead7e6;border-radius:12px;color:#674e62;}
+.note{border-left:3px solid #c58eb0;}
+.tablewrap{border-radius:12px;}
+th{background:#f3e4ef;color:#76506c;}
+td{border-bottom-color:#efdfeb;}
+tr:nth-child(even) td{background:#fff8fc;}
+pre{background:#f6eaf4;color:#67475f;border:1px solid #e9d7e6;border-radius:11px;}
+.code,.legacy pre{background:#443144;color:#fff0f8;border:1px solid #5f435b;border-radius:12px;}
+.preview{background:linear-gradient(135deg,#f9e8f1,#eee8fa);border:1px solid #e9d5e7;border-radius:12px;}
+.toast{background:#71465f;color:white;border-radius:12px;box-shadow:0 8px 28px #71465f30;}
+.good{color:#6c6d50;}.bad{color:#a2494b;}
+.legacy .soft{background:#f8e9f2;color:#79506d;}
+.legacy .green{background:#f2e1eb;color:#794665;}
+.legacy .purple{background:#eee5f9;color:#6c5489;}
+.legacy .stat,.legacy details,.legacy .manager-actions,.legacy .category-panel{background:#fdf5fa;border-color:#ead7e6;}
+.legacy .category-head{background:#f4e5f0;border-color:#e8d3e4;}
+.legacy .drop{background:#fff4fa;border-color:#d6acc7;}
+.legacy .step,.legacy .catstat,.legacy .resultitem,.legacy .day-code-card,.legacy .statusrow{background:#fffafd;border-color:#ead7e5;}
+.legacy .resultitem:hover{border-color:#bc88a9;}
+.legacy .catbtn{color:#79536e;border-color:#e6cfdf;}
+.legacy .catbtn.active{background:#9b5c83;color:white;border-color:#9b5c83;}
+.legacy .checkone{accent-color:#aa6b94;}
+.legacy .day-code-card summary{color:#815b77;}
+.legacy .tag.ok,.legacy .tag.ordinary{background:#eaf0e7;color:#4c6653;}
+.legacy .tag.memorial{background:#f2e5f5;color:#795487;}
+.legacy .tag.feast,.legacy .tag.warn{background:#fff0db;color:#85602f;}
+.legacy .tag.sunday{background:#e9e8fa;color:#61568d;}
+.legacy .tag.solemnity,.legacy .tag.bad{background:#f8dfe9;color:#914d66;}
+footer{color:#92798b;}
+@media(max-width:700px){header .wrap{padding-top:25px;padding-bottom:20px;}h1{font-size:27px;}header::after{right:0;font-size:32px;letter-spacing:8px;} .panel{padding:15px;}nav button{min-height:0;padding:13px 15px;}nav b{font-size:16px;}main.wrap{padding-top:15px;}}
+@media(prefers-reduced-motion:reduce){button,.legacy button{transition:none;}}
+
+</style>
+
+<style id="huemint-theme">
+:root{
+  --ink:#292b40;
+  --muted:#59607b;
+  --line:#d8ddf3;
+  --green:#5065ec;
+  --paper:#fbfffb;
+  --white:#ffffff;
+  --warn:#c24d5f;
+  --panel:#ffffff;
+  --soft:#eef1ff;
+  --purple:#eef1ff;
+  --deep:#292b40;
+  --text:#292b40;
+  --shadow:0 18px 44px rgba(41,43,64,.10);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(circle at 8% 12%, rgba(80,101,236,.10), transparent 20%),
+    radial-gradient(circle at 90% 8%, rgba(244,83,111,.11), transparent 18%),
+    radial-gradient(circle at 82% 88%, rgba(80,101,236,.08), transparent 20%),
+    linear-gradient(180deg,#fbfffb 0%,#f6f8ff 52%,#fff8fa 100%);
+  color:var(--ink);
+}
+header{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg, rgba(80,101,236,.12), rgba(244,83,111,.12) 68%, rgba(251,255,251,.92));
+  border-bottom:1px solid rgba(80,101,236,.14);
+}
+header::before{
+  content:""; position:absolute; inset:auto -80px -35px auto; width:420px; height:420px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(251,255,251,.95) 0 18%, transparent 19%),
+    radial-gradient(circle at 72% 68%, rgba(41,43,64,.93) 0 12%, transparent 13%),
+    linear-gradient(135deg, transparent 0 48%, rgba(244,83,111,.95) 48% 100%);
+  opacity:.10; transform:rotate(-8deg); pointer-events:none;
+}
+header::after{
+  content:"H U E M I N T"; position:absolute; right:28px; top:22px;
+  font-size:12px; letter-spacing:8px; font-weight:800;
+  color:rgba(41,43,64,.20);
+}
+header .wrap{position:relative; z-index:1;}
+.eyebrow{color:#5065ec; letter-spacing:2.4px; font-weight:800;}
+h1{color:#292b40; font-size:34px;}
+h2,h3{color:#292b40;}
+.muted, small, .status{color:#5c637b;}
+a{color:#5065ec;}
+button{
+  border:1px solid #d7dcf7; border-radius:12px; padding:10px 15px;
+  background:#fff; color:#292b40; font-weight:700;
+  box-shadow:0 6px 18px rgba(41,43,64,.05);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+button:hover{border-color:#5065ec; transform:translateY(-1px); box-shadow:0 10px 22px rgba(80,101,236,.10);}
+button.primary, .legacy .primary{
+  background:linear-gradient(135deg,#5065ec 0%, #6f7fff 100%);
+  color:#fff; border-color:#5065ec;
+  box-shadow:0 12px 26px rgba(80,101,236,.24);
+}
+button.primary:hover, .legacy .primary:hover{border-color:#5065ec;}
+nav button.active{
+  background:linear-gradient(135deg,#292b40 0%, #3c4264 100%);
+  color:#fff; border-color:#292b40;
+  box-shadow:0 12px 24px rgba(41,43,64,.20);
+}
+nav button small{color:#707896;}
+nav button.active small{color:#dfe4ff;}
+.panel,.legacy .card,.legacy .category-panel,.legacy .manager-actions,.legacy .stat,.legacy details,.legacy .resultitem,.legacy .day-code-card,.legacy .statusrow,.legacy .catstat{
+  background:rgba(255,255,255,.90);
+  border:1px solid rgba(80,101,236,.12);
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.panel.common{background:linear-gradient(135deg, rgba(255,255,255,.92), rgba(246,248,255,.95));}
+.note{background:linear-gradient(135deg, rgba(80,101,236,.09), rgba(244,83,111,.08)); border-left:4px solid #5065ec; color:#37405f;}
+input:not([type=checkbox]):not([type=color]), textarea, select, .legacy input, .legacy textarea, .legacy select{
+  background:#ffffff; border:1px solid #d9ddf5; border-radius:12px; color:#292b40;
+}
+input:focus, textarea:focus, select:focus, .legacy input:focus, .legacy textarea:focus, .legacy select:focus{
+  outline:0; border-color:#5065ec; box-shadow:0 0 0 4px rgba(80,101,236,.12);
+}
+.tablewrap{border:1px solid #d7ddf6; border-radius:14px; background:rgba(255,255,255,.82);}
+th{background:linear-gradient(135deg, rgba(80,101,236,.10), rgba(244,83,111,.07)); color:#2d3451;}
+pre{background:#f4f6ff; color:#313753; border:1px solid #dce1f7; border-radius:14px;}
+.code, .legacy pre{background:#292b40; color:#f7f8ff; border:1px solid #373a56;}
+.preview{background:linear-gradient(135deg,#f6f7ff,#fff9fb); border:1px solid #dfe4fa; border-radius:16px;}
+.good{color:#5065ec;}
+.bad{color:#d44f6a;}
+.toast{background:#292b40; color:#fbfffb; border-radius:14px; box-shadow:0 12px 28px rgba(41,43,64,.22);}
+footer{color:#7b8098;}
+.steps button.current{
+  background:linear-gradient(135deg,#f4536f 0%, #ff7490 100%); color:#fff; border-color:#f4536f;
+  box-shadow:0 10px 24px rgba(244,83,111,.20);
+}
+.steps button{border-radius:999px;}
+.legacy .soft{background:#fce8ee; color:#8b3f56;}
+.legacy .green{background:#edf1ff; color:#4a5dde;}
+.legacy .purple{background:#eef0ff; color:#5a65b4;}
+.legacy .notice,.legacy .codehelp,.legacy .source-status{background:linear-gradient(135deg,#fff8fa,#f7f8ff); border-color:#e1d9f5;}
+.legacy .drop{background:linear-gradient(135deg,#fff9fb,#f4f6ff); border-color:#cfd6fa;}
+.legacy .catbtn{background:#fff; color:#4e5674; border:1px solid #d9ddf5;}
+.legacy .catbtn.active{background:linear-gradient(135deg,#5065ec,#6e80ff); color:#fff; border-color:#5065ec;}
+.legacy .resultitem:hover{border-color:#5065ec;}
+.legacy .checkone{accent-color:#f4536f;}
+.legacy .tag.ok,.legacy .tag.ordinary{background:#edf2ff; color:#4c5eda;}
+.legacy .tag.memorial{background:#ffeaf0; color:#b24b69;}
+.legacy .tag.feast,.legacy .tag.warn{background:#fff0f4; color:#c14c67;}
+.legacy .tag.sunday{background:#eef1ff; color:#5367df;}
+.legacy .tag.solemnity,.legacy .tag.bad{background:#ffe2e8; color:#c04763;}
+#colorPalettePreview{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0;}
+.color-chip{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; background:#fff; border:1px solid #dde1f6; font-size:12px; color:#3f4562;}
+.color-dot{width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.06);}
+</style>
+
+</head><body><header><div class="wrap"><div class="eyebrow">CATHOLIC CONTENT STUDIO / PERSONAL WORKSPACE</div><h1>말씀과함께 · 콘텐츠 제작실</h1><p class="muted">한 달 전례력을 한 번만 입력하고 이미지 · 매일미사 전문 · 블로그 제목을 순서대로 제작하세요.</p><div class="actions"><span class="status" id="saveStatus">설정 준비 중</span><button id="backup">설정 백업</button><button id="restore">백업 불러오기</button><input accept=".json,application/json" hidden="" id="backupFile" type="file"/><button id="reset">1월 예시로 초기화</button></div></div></header><main class="wrap"><div class="panel common"><div class="common-head"><div><span class="eyebrow">공통 설정 · 매월 처음 한 번</span><h2>제작할 연도와 월</h2></div><div class="month-controls" id="periodControls"><div><label for="year">연도</label><input id="year" max="9999" min="1900" type="number"/></div><div><label for="month">월</label><select id="month"></select></div></div><div class="status" id="commonStatus"></div></div><p class="muted">아래 A부터 시작하세요. 정리된 전례력은 B와 C에도 자동으로 연결됩니다. <a href="https://missa.cbck.or.kr/" rel="noopener" target="_blank">매일미사(CBCK)</a> · <a href="https://missa.catholic.or.kr/" rel="noopener" target="_blank">가톨릭 굿뉴스 매일미사</a></p></div><nav aria-label="주 작업"><button class="active" data-tab="calendar"><b>A. 이미지 만들기</b><small>전례력 → PSD 코드 → PNG</small></button><button data-tab="article"><b>B. 전문 끌어오기 (글자동화)</b><small>전문 수집 → Word → 티스토리 HTML</small></button><button data-tab="seo"><b>C. 제목 및 키워드 추출</b><small>날짜별 제목 · 키워드</small></button></nav><div class="steps" id="aSteps"><button class="current" data-next="calendar">① 전례력 복붙 · 문구 다듬기</button><button data-next="setup">② 파일 경로</button><button data-next="design">③ 디자인 확인</button><button data-next="generate">④ 함수 · 전체 코드 생성</button><button data-next="guide">도움말</button></div>
+<section class="work-section" id="setup"><div class="panel"><h2>A-2. PSD · 글꼴 · 저장 경로</h2><p class="muted">기존에 사용하던 2027년 1월 설정이 기본으로 들어 있습니다.</p><div class="grid"><div><label for="psd">PSD 파일 경로</label><input id="psd"/></div><div><label for="root">저장할 상위 폴더</label><input id="root"/></div><div><label for="dateFont">날짜 글꼴 경로</label><input id="dateFont"/></div><div><label for="litFont">전례명 글꼴 경로</label><input id="litFont"/></div></div><label class="check"><input id="autoFolder" type="checkbox"/> 연도·월에 따라 저장 폴더 자동 생성</label><div id="customBox"><label for="customFolder">직접 지정할 저장 폴더 전체 경로</label><input id="customFolder"/></div><div class="note">저장 위치: <strong id="outputPath"></strong><br/><span id="monthDays"></span></div><label class="check"><input id="overwrite" type="checkbox"/> 동일한 파일명이 이미 있을 때 덮어쓰기 (기본: 건너뛰기)</label><details><summary>윈도우에서 파일 경로를 복사하는 방법</summary><p>탐색기에서 PSD 또는 글꼴 파일을 우클릭 → 경로로 복사. 따옴표까지 붙여넣어도 됩니다. 이 사이트는 실제 파일 존재 여부를 확인할 수 없으며, 실행할 때 파이썬이 검사합니다.</p></details><div class="actions"><button class="primary" data-next="design">다음: 디자인 확인 →</button></div></div></section>
+<section class="work-section active" id="calendar"><div class="panel"><h2>A-1. 전례력 원본 붙여넣기 → 문구 다듬기</h2><p class="muted">굿뉴스/매일미사 사이트에서 해당 월 목록을 그대로 복사해서 붙여넣으세요. 기본 2027년 1월은 기존 목록을 넣어두었습니다.</p><label for="raw">원본 목록</label><textarea id="raw" placeholder="1: 천주의 성모마리아 대축일 (백)
+2: 성 바실리오와 성 그레고리오 주교학자 기념" rows="9"></textarea><div class="actions"><button class="primary" id="parse">전례력 문구 다듬기 · 적용</button><button id="copyPrompt">GPT 요청문 복사</button><button id="copyDict">딕셔너리 복사</button><button id="clearRows">현재 월 목록 비우기</button></div><p class="status" id="parseMsg" role="status"></p><details><summary>자동 정리 기준 및 GPT 요청문</summary><p>날짜 접두어, 따옴표, 끝 쉼표, 전례색 표시, 별도 영어 줄 등을 정리합니다. 한글과 영어가 혼합된 줄은 영어 문자 일부를 제거하므로 반드시 결과를 확인하세요. 사이트 원문이 복잡한 경우 아래 요청문을 사용하세요.</p><pre id="promptText"></pre></details></div><div class="panel"><h2>날짜별 전례명 검토</h2><p class="muted">파일명은 전체 전례명을 사용합니다. 이미지에 들어갈 제목만 줄이고 싶으면 오른쪽 칸을 수정하세요. 오른쪽이 비어 있으면 전체 전례명을 그대로 사용합니다.</p><p class="status" id="rowStatus" role="status"></p><div class="tablewrap"><table><thead><tr><th>일</th><th>전체 전례명 (파일명)</th><th>이미지용 제목 (선택)</th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button class="primary" data-next="setup">다음: 파일 경로 확인 →</button></div></div><div class="panel"><h2>A-1 결과 · get_liturgical_text() 함수</h2><p class="muted">전례력 문구를 확인한 뒤 버튼을 누르면 이미지용 제목 기준으로 함수가 생성됩니다. 전체 코드를 생성할 때도 자동으로 포함됩니다.</p><div class="actions"><button class="primary" id="makeFunction">함수 코드 생성</button><button id="copyFunction">함수 복사</button><button id="downloadFunction">함수 .py 다운로드</button></div><pre class="code" id="functionCode">함수 코드 생성 버튼을 누르세요.</pre></div></section>
+<section class="work-section" id="design"><div class="panel"><h2>A-3. 디자인 설정</h2><p class="muted">원래 코드의 글꼴 크기, 위치, 색상을 유지했습니다. X좌표는 중앙 정렬입니다.</p><div class="grid three"><div><label for="dateSize">날짜 글꼴 크기(px)</label><input id="dateSize" max="400" min="10" type="number"/></div><div><label for="litSize">전례명 글꼴 크기(px)</label><input id="litSize" max="400" min="10" type="number"/></div><div><label for="maxWidth">최대 글자 너비(px)</label><input id="maxWidth" max="10000" min="10" type="number"/></div><div><label for="dateY">날짜 Y좌표(px)</label><input id="dateY" max="10000" min="0" type="number"/></div><div><label for="litY">전례명 Y좌표(px)</label><input id="litY" max="10000" min="0" type="number"/></div><div><label for="pad">배경 여백(px)</label><input id="pad" max="200" min="0" type="number"/></div><div><label for="textColor">글자 색상</label><input id="textColor" type="color"/></div><div><label for="bgColor">글자 뒤 배경색</label><input id="bgColor" type="color"/></div><div><label for="previewDay">미리보기 날짜</label><select id="previewDay"></select></div></div><label class="check"><input id="drawBg" type="checkbox"/> 글자 뒤 배경 직사각형 표시</label><label class="check"><input id="zeroPad" type="checkbox"/> 이미지 속 날짜에 0 붙이기 (01월 01일, 파일명은 항상 1월 1일)</label><div class="actions"><button id="designReset">기존 디자인값 복원</button></div></div><div class="panel"><h2>배치 미리보기</h2><p class="muted">기본은 600×400 예시입니다. 실제 PSD를 PNG/JPG로 내보낸 뒤 배경으로 선택하면 위치를 더 쉽게 확인할 수 있습니다. 브라우저 글꼴과 Pillow 렌더링은 차이가 있을 수 있습니다.</p><div class="grid"><div><label for="previewBg">배경 이미지 선택 (선택 사항)</label><input accept="image/png,image/jpeg,image/webp" id="previewBg" type="file"/></div><div><label>미리보기 전용 글꼴 (선택 사항)</label><input accept=".ttf,.otf,.woff,.woff2" id="previewDateFont" type="file"/><small>날짜 글꼴</small><input accept=".ttf,.otf,.woff,.woff2" id="previewLitFont" type="file"/><small>전례명 글꼴</small></div></div><div class="actions"><button id="removeBg">예시 배경으로 복원</button><span class="status" id="previewStatus"></span></div><div class="preview"><canvas height="400" id="canvas" width="600"></canvas></div><div class="actions"><button class="primary" data-next="generate">다음: 코드 생성 →</button></div></div><details class="panel"><summary>선택 기능 · 성화/이미지 생성 프롬프트 및 단일 PSD 코드</summary><div class="legacy image-extra">
+<div class="grid3">
+<div class="card">
+<h3>1. 이미지 기본 정보</h3>
+<label>날짜</label><input id="imgDate" placeholder="2026년 10월 1일"/>
+<label>전례명</label><input id="imgMass" placeholder="아기 예수의 성녀 데레사 동정 학자 기념일"/>
+<label>묵상 핵심 키워드</label><input id="imgKey" placeholder="희망, 신뢰, 사랑"/>
+</div>
+<div class="card">
+<h3>2. 비주얼 스타일</h3>
+<label>분위기</label><select id="imgMood"><option>차분하고 성스럽게</option><option>따뜻하고 자연스럽게</option><option>고전 성화 느낌</option><option>미니멀한 현대 가톨릭</option></select>
+<label>비율</label><select id="imgRatio"><option>1:1 인스타</option><option>4:5 피드</option><option>16:9 블로그</option><option>9:16 쇼츠</option></select>
+<label>텍스트 사용</label><select id="imgText"><option>텍스트 없음</option><option>짧은 제목만</option><option>날짜 + 제목</option></select>
+</div>
+<div class="card">
+<h3>3. 자동화 출력</h3>
+<div class="btns"><button class="primary" onclick="makeImagePrompt()">이미지 프롬프트 생성</button><button class="purple" onclick="makePsdCode()">PSD 자동화 코드 틀</button></div>
+<div class="mini" style="margin-top:12px">psd-tools + Pillow를 활용한 텍스트 레이어/템플릿 자동화용 Python 기본 골격을 생성합니다.</div>
+</div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h2>이미지 생성 프롬프트</h2><pre id="imagePrompt">정보를 입력한 뒤 생성하세요.</pre></div>
+<div class="card"><h2>PSD 자동화 Python</h2><div class="btns"><button class="soft" onclick="copyEl('psdCode')">복사</button><button class="green" onclick="downloadText('make_image.py',$('psdCode').innerText)">.py 다운로드</button></div><pre id="psdCode">PSD 자동화 코드가 표시됩니다.</pre></div>
+</div>
+</div></details></section>
+<section class="work-section" id="generate"><div class="panel"><h2>A-4. PSD 자동화 전체 코드 및 파일명</h2><p id="validation" role="status"></p><div class="actions"><button id="copyNames">파일명 목록 복사</button></div><ol class="files" id="names"></ol><div class="actions"><button class="primary" id="makeFullCode">PSD 자동화 전체 코드 생성 · 확인</button><button id="downloadPy">generate_images.py 다운로드</button><button id="copyPy">전체 코드 복사</button></div><details><summary>완성된 파이썬 코드 보기</summary><pre class="code" id="code"></pre></details></div><div class="panel"><h2>VS Code에서 실행하기</h2><p>다운로드한 <strong>generate_images.py</strong>를 원하는 작업 폴더에 저장합니다. VS Code에서 그 폴더를 열고 터미널을 실행한 뒤 아래 명령어를 입력하세요.</p><pre>python generate_images.py</pre><button data-copy="python generate_images.py">실행 명령어 복사</button><p class="muted">처음 설치하거나 라이브러리가 없을 때만 아래 명령어를 실행하세요.</p><pre>python -m pip install psd-tools Pillow</pre><button data-copy="python -m pip install psd-tools Pillow">설치 명령어 복사</button><p class="note">이 사이트는 파이썬 파일을 생성하는 도구입니다. 로컬 PSD 이미지 제작은 VS Code에서 파이썬을 실행해야 완료됩니다. 기존 thumbnail_ 파일은 삭제하거나 이름을 변경하지 않습니다.</p></div><div class="panel"><h2>이미지 작업이 끝났다면</h2><button class="primary" data-next="article">B. 매일미사 전문 끌어오기 →</button></div></section>
+<section class="work-section" id="guide"><div class="panel"><h2>매월 작업 순서</h2><ol><li>포토샵에서 날짜·전례명 텍스트 레이어를 비워두고 PSD 저장.</li><li>제작 설정에서 연도·월과 PSD 경로 확인. 글꼴 및 저장 폴더 확인.</li><li>매일미사 사이트에서 해당 월의 전례력 복사 → 전례력 입력 탭에 붙여넣기 → 정리 및 적용.</li><li>전체 전례명과 날짜가 맞는지 직접 검토. 긴 제목은 이미지용 제목 칸만 수정.</li><li>디자인 확인 후 코드 생성 탭에서 파이썬 파일 다운로드.</li><li>VS Code에서 실행하고 저장 폴더의 이미지 확인.</li></ol><h3>자주 생기는 오류</h3><p><strong>can't open file:</strong> 터미널 작업 폴더가 파이썬 파일 위치와 다릅니다. VS Code 파일 → 폴더 열기 또는 <code>cd "폴더 경로"</code>로 이동하세요.</p><p><strong>ModuleNotFoundError:</strong> <code>python -m pip install psd-tools Pillow</code>를 실행하세요.</p><p><strong>파일을 찾을 수 없습니다:</strong> PSD와 글꼴 경로를 확인하세요. C:/Users와 C:/Users/user는 서로 다른 경로입니다.</p><p><strong>PermissionError:</strong> 쓰기 권한이 있는 폴더(예: 자신의 문서 폴더)를 저장 경로로 지정하세요.</p><h3>설정 보관</h3><p>현재 브라우저에 자동 저장을 시도합니다. 로컬 HTML의 저장 동작은 브라우저마다 다를 수 있으므로 상단의 설정 백업(JSON)을 함께 보관하세요. 백업에는 월별 목록과 설정이 들어가며, PSD·글꼴·미리보기 이미지 파일 자체는 포함되지 않습니다. 외부 서버로 전송하지 않습니다.</p></div></section><section class="work-section legacy" id="article"><div class="panel"><span class="eyebrow">B · 글자동화</span><h2>매일미사 전문 끌어오기</h2><p>① 전문 수집 코드 다운로드 → ② VS Code 실행 → ③ Word 불러오기 → ④ 발행 제목 · 이미지 · 광고 확인 → ⑤ 날짜별 HTML / ZIP</p><div class="actions"><button data-jump="bExtract">1. 수집 코드</button><button data-jump="bWord">2. Word 불러오기</button><button data-jump="bImages">3. 이미지 · 광고</button><button data-jump="bResults">4. HTML 결과 · ZIP</button></div><p class="muted">월을 변경하기 전 Word 원문과 생성 결과를 저장하세요. 월 변경 시 이전 월의 원문과 결과는 초기화됩니다.</p><p class="muted">수집 대상은 첨부 사이트의 CBCK 매일미사 주소입니다. 수집에는 인터넷 연결이 필요하고, 사이트 구조 변경이나 미래 날짜 미게시 시 수집되지 않을 수 있습니다. 원문과 게시 권한을 확인하세요.</p></div><div class="card">
+<h2 id="bExtract">B-1. 매일미사 전문 수집 Python 코드</h2>
+<div class="hint">이 부분은 원문 전문을 수집하는 <b>extract_missa.py</b> 코드입니다. 파일 아웃풋은 파이썬 스크립트와 같은 폴더에 저장됩니다.</div>
+<div class="btns">
+<button class="primary" onclick="makePython()">extract_missa.py 생성</button>
+<button class="soft" onclick="copyEl('pythonCode')">복사</button>
+<button class="green" onclick="makePython(); if(document.getElementById('pythonCode').textContent.startsWith('# -*-')) downloadText('extract_missa.py',document.getElementById('pythonCode').textContent);">.py 다운로드</button>
+</div>
+<pre id="pythonCode"># 위의 연/월을 기준으로 extract_missa.py가 생성됩니다.</pre>
+<label>VS Code 터미널에 이렇게 넣고 매일미사 전문 수집하기</label>
+<div class="hint">아래 명령어를 VS Code 터미널에 그대로 복붙해서 실행하세요.</div>
+<div class="btns"><button class="soft" onclick="copyCommand('python extract_missa.py')">명령어 복사</button></div>
+<pre id="extractCommand">python extract_missa.py</pre>
+<div class="pillbox">
+<span class="pill">requests</span><span class="pill">beautifulsoup4</span><span class="pill">python-docx</span><span class="pill">psd-tools</span><span class="pill">Pillow</span>
+</div>
+<p class="hint">처음에만 아래 라이브러리를 설치하세요.</p><pre>python -m pip install requests beautifulsoup4 python-docx</pre><button data-copy="python -m pip install requests beautifulsoup4 python-docx">설치 명령어 복사</button><p class="hint">다운로드한 파일이 있는 폴더를 VS Code에서 열고 실행하세요. Word 파일은 스크립트와 같은 폴더에 생성됩니다.</p></div><div class="card" style="margin-top:18px">
+<h2>B-2. MS Word 원문 불러오기 · 티스토리 HTML 자동 생성</h2>
+<div class="hint">이 단계부터는 앞에서 만든 월 전례력과 Word 원문을 합쳐, <b>연중 / 기념·축일 / 주일·대축일</b> 3가지 최종 규칙을 자동 적용합니다. 원문은 요약하거나 줄이지 않고, 독서·복음 절 번호/출처/응답/묵상 필자 스타일을 HTML로 바꿉니다.</div>
+<div class="stepflow" style="margin-top:16px">
+<div class="step">① Word 원문</div><div class="step">② 제목 목록</div><div class="step">③ 이미지 태그</div><div class="step">④ 날짜별 분석</div><div class="step">⑤ HTML/TXT ZIP</div>
+</div>
+</div><div class="grid" style="margin-top:18px">
+<div class="card">
+<h2 id="bWord">B-2①. 한 달치 Word 원문 불러오기</h2>
+<div class="drop">
+<div><b>.docx 파일 선택</b></div>
+<div class="mini">앞의 extract_missa.py로 만든 Word 파일을 선택하세요. Word 읽기 라이브러리가 로드되지 않으면 Word에서 전문을 복사하여 아래 입력란에 붙여넣을 수 있습니다. <b>예전처럼 날짜 표시가 없는 Word도 지원</b>하며, 이 경우 하루 끝의 <code>오늘의 묵상</code>을 기준으로 1일~말일까지 자동 복원합니다. 새 버전은 날짜마다 <code>===DATE:YYYYMMDD===</code> 표시를 넣어 더 정확합니다.</div>
+<input accept=".docx" id="docxFile" onchange="readDocx(event)" type="file"/>
+</div>
+<label>Word 원문 전문</label>
+<textarea id="rawText" placeholder="Word에서 읽은 한 달치 원문이 여기에 표시됩니다. 직접 붙여넣어도 됩니다." style="min-height:300px"></textarea>
+<div class="btns"><button class="soft" onclick="copyEl('rawText')">원문 복사</button><button class="green" onclick="downloadText('매일미사_원문.txt',$('rawText').value)">원문 TXT</button></div>
+<div class="source-status" id="sourceReadStatus">아직 Word 원문을 읽지 않았습니다.</div>
+</div>
+<div class="card">
+<h2>B-2②. 발행용 대제목 · 소제목</h2>
+<div class="hint">CBCK 원문의 전례명과 실제 발행 제목이 다를 수 있으므로, <b>최종 HTML 제목은 이 목록을 우선</b>합니다. 앞 단계 전례력으로 자동 작성한 뒤 필요하면 직접 고치세요.</div>
+<div class="btns"><button class="primary" onclick="fillPublishTitlesFromCalendar()">앞 단계 전례력으로 자동 채우기</button><button class="soft" onclick="inspectPublishTitles()">제목 적용 확인</button><button class="soft" onclick="copyEl('publishTitles')">복사</button></div>
+<label>대제목 · 소제목 목록</label>
+<textarea id="publishTitles" placeholder="예)\n2026년 9월 20일 매일미사 ... 대축일 오늘의 묵상\n2026년 9월 20일 매일미사 ... 대축일 제1독서\n2026년 9월 20일 매일미사 ... 대축일 화답송\n2026년 9월 20일 매일미사 ... 대축일 제2독서\n2026년 9월 20일 매일미사 ... 대축일 복음\n2026년 9월 20일 매일미사 ... 대축일 오늘의 묵상" style="min-height:300px"></textarea>
+<div class="source-status" id="publishTitleStatus">아직 발행용 제목을 확인하지 않았습니다.</div>
+<div class="legend"><span>연중 → 제1독서·복음·묵상</span><span>기념/축일 → 초대문 + 제1독서·복음·묵상</span><span>주일/대축일 → 초대문 + 제1독서·화답송·제2독서·복음·묵상</span></div>
+</div>
+</div><div class="grid" style="margin-top:18px">
+<div class="card">
+<h2 id="bImages">B-2③. 티스토리 이미지 태그 연결</h2>
+<div class="hint">이미지는 티스토리가 실제 업로드하면서 만든 <code>[##_Image|kage@..._##]</code> 토큰이어야 화면에 나옵니다. 정상 발행된 글의 HTML을 붙이면 역할별 이미지 태그를 자동 추출합니다. 기존 <b>kage URL·originWidth·originHeight·filename 등은 그대로 보존</b>하고 alt만 현재 제목에 맞춥니다.</div>
+<label>정상 발행된 티스토리 HTML 샘플</label>
+<p class="notice">기존 첨부 사이트의 이미지 태그와 광고 설정을 유지했습니다. 대표 이미지는 날짜별 실제 업로드 태그로 교체하세요. 새 PNG를 생성해도 티스토리에 자동 업로드되지는 않습니다.</p><textarea id="imageSampleHtml" placeholder="대표 이미지, 제1독서, 화답송, 제2독서, 복음, 오늘의 묵상 이미지가 들어 있는 정상 발행 HTML을 붙여넣으세요. 여러 날짜 코드를 한꺼번에 붙여도 됩니다." style="min-height:210px"></textarea>
+<div class="btns"><button class="primary" onclick="extractImageTemplates()">이미지 태그 자동 추출</button></div>
+<pre id="imageTemplateStatus">아직 이미지 태그를 추출하지 않았습니다.</pre>
+<details open="">
+<summary>이미지 태그를 한 줄씩 직접 넣기 · 확인하기</summary>
+<label>대표 썸네일</label><textarea class="tinyarea" id="imgTokenThumb" placeholder='[##_Image|kage@c2He4k/btsL2PYXS0j/d073kkWw2mbpGPnI1jASmK/img.jpg|CDM|1.3|{"originWidth":500,"originHeight":500,"style":"alignCenter","alt":"","filename":"0.jpg"}_##]'></textarea>
+<label>제1독서</label><textarea class="tinyarea" id="imgTokenFirst">[##_Image|kage@tUoZG/btsL4cTktZi/Ip0BhKmBVVopFPJtxDa0ik/img.jpg|CDM|1.3|{"originWidth":276,"originHeight":102,"style":"alignLeft","alt":"","filename":"1.독서.jpg"}_##]</textarea>
+<label>화답송</label><textarea class="tinyarea" id="imgTokenPsalm">[##_Image|kage@bmhXkI/btsL3kLhMNq/DrUuWeCmDyNqTl7iDzXxXk/img.jpg|CDM|1.3|{"originWidth":276,"originHeight":102,"style":"alignLeft","alt":"","filename":"화답송로고.jpg"}_##]</textarea>
+<label>제2독서</label><textarea class="tinyarea" id="imgTokenSecond">[##_Image|kage@diepM0/btsL3lwc4h9/F4KpLjrVnAPazgyiiAIJVk/tfile.dat|CDM|1.3|{"originWidth":276,"originHeight":102,"style":"alignLeft","alt":"","filename":"이독.jpg"}_##]</textarea>
+<label>복음</label><textarea class="tinyarea" id="imgTokenGospel">[##_Image|kage@d4eNDQ/btsL1Bf8t7M/8yIMTaCqkKvClxlrEZTCB0/tfile.dat|CDM|1.3|{"originWidth":276,"originHeight":102,"style":"alignLeft","alt":"","filename":"2.복음.jpg"}_##]</textarea>
+<label>오늘의 묵상</label><textarea class="tinyarea" id="imgTokenReflection">[##_Image|kage@bxgq8u/btsL3O6lnA2/zn2VgoXqfoJIQQLVR7A5gK/img.jpg|CDM|1.3|{"originWidth":1002,"originHeight":474,"style":"alignCenter","alt":"","filename":"오늘의묵상-한창현-모세-신부.jpg"}_##]</textarea>
+</details>
+</div>
+<div class="card">
+<h2>B-2④. 공통 HTML 설정</h2>
+<label>광고 태그</label>
+<textarea class="tinyarea" id="adCode"><figure class="ad-wp" contenteditable="false" data-ad-id-mobile="293541" data-ad-id-pc="293538" data-ad-vendor="adsense" data-ke-type="revenue"></figure></textarea>
+<div class="row"><div><label>섹션 사이 빈 줄 개수</label><input id="gapCount" max="6" min="0" type="number" value="4"/></div><div><label>TXT 파일명</label><select id="fileNameMode"><option value="date">2026년 9월 1일.txt</option><option value="full">날짜 + 전례명.txt</option></select></div></div>
+<div class="codehelp"><b>자동 적용하는 3종 규칙</b><br/>① 연중: 대표이미지 → 광고 → 제1독서 → 복음 → 묵상<br/>② 기념/축일: 대표이미지 → 초대문 → 광고 → 제1독서 → 복음 → 묵상<br/>③ 주일/대축일: 대표이미지 → 초대문 → 광고 → 제1독서 → 화답송 → 제2독서 → 복음 → 묵상<br/><br/>모든 독서·복음 원문은 삭제/요약하지 않고, 절 번호는 분홍색, 말씀 출처는 회색, 응답은 검정 굵게, 묵상 필자는 초록색 굵게 변환합니다.</div>
+</div>
+</div><div class="card" style="margin-top:18px">
+<h2>B-3. 매일미사 HTML 자동 변환기 · 단일 일자 테스트</h2>
+<div class="hint">특히 <b>기념일·축일</b> 원문을 하루치만 직접 붙여넣어 변환 결과를 확인할 수 있습니다. 이 변환기와 5-5 월간 생성기가 <b>같은 규칙 엔진</b>을 사용합니다. 원문 문장은 삭제·교정·요약하지 않고 HTML 마크업만 추가합니다. 이미지 태그는 5-3에서 섹션별 한 줄씩 직접 넣을 수 있습니다.</div>
+<div class="grid" style="margin-top:14px">
+<div>
+<label>발행용 기본 제목</label>
+<input id="singleBaseTitle" placeholder="예: 2026년 10월 1일 매일미사 아기 예수의 성녀 데레사 동정 학자 기념일"/>
+<label>전례 유형</label>
+<select id="singleType"><option value="auto">제목에서 자동 판별</option><option>연중</option><option>기념일</option><option>축일</option><option>주일</option><option>대축일</option></select>
+<label>하루치 매일미사 원문</label>
+<textarea id="singleRawText" placeholder="초대문(있는 경우)부터 제1독서, 복음, 오늘의 묵상까지 하루치 원문을 붙여넣으세요." style="min-height:430px"></textarea>
+<div class="btns"><button class="primary" onclick="convertSingleMass()">HTML 변환</button><button class="soft" onclick="clearSingleConverter()">초기화</button></div>
+</div>
+<div>
+<div class="btns"><button class="primary" onclick="copySingleHtml()">HTML 복사</button><button class="soft" onclick="showSingleOutputTab('code')">HTML 코드</button><button class="soft" onclick="showSingleOutputTab('preview')">렌더링 미리보기</button></div>
+<textarea id="singleHtmlOutput" placeholder="변환된 완성 HTML이 여기에 표시됩니다." readonly="" style="min-height:430px"></textarea>
+<iframe id="singlePreview" sandbox="" style="display:none;width:100%;min-height:430px;border:1px solid var(--line);border-radius:14px;background:#fff" title="HTML 미리보기"></iframe>
+<div class="source-status" id="singleParseStatus">원문을 붙여넣고 [HTML 변환]을 누르세요.</div>
+</div>
+</div>
+</div><div class="card" style="margin-top:18px">
+<h2 id="bResults">B-4. 날짜별 HTML 완성코드 생성 · 5개 카테고리</h2>
+<div class="hint"><b>여기가 실제 결과가 만들어지는 곳입니다.</b> 5-1의 월간 Word 원문과 5-2의 발행 제목을 날짜별로 결합한 뒤, <b>연중 / 기념일 / 축일 / 주일 / 대축일</b>로 나누고 각 날짜의 티스토리용 완성 HTML을 즉시 생성합니다. 각 날짜 카드에서 바로 HTML을 복사하거나 TXT로 받을 수 있습니다.</div>
+<div class="btns"><button class="primary" onclick="buildAllDailyHtml()">날짜별 HTML 완성코드 생성</button><button class="green" onclick="downloadPostsZip()">전체 TXT ZIP</button><button class="soft" onclick="downloadCategoryFoldersZip()">5분류 폴더 ZIP</button></div>
+<div class="category-stats">
+<div class="catstat"><span>연중</span><b id="countOrdinary">0</b></div>
+<div class="catstat"><span>기념일</span><b id="countMemorial">0</b></div>
+<div class="catstat"><span>축일</span><b id="countFeast">0</b></div>
+<div class="catstat"><span>주일</span><b id="countSunday">0</b></div>
+<div class="catstat"><span>대축일</span><b id="countSolemnity">0</b></div>
+</div>
+<div class="source-status" id="analysisSummary">5-1 Word 원문과 5-2 제목 목록을 준비한 뒤 [날짜별 HTML 완성코드 생성]을 누르세요.</div>
+<div class="category-results" id="categoryResults"></div>
+<div id="analysisResult" style="display:none"></div>
+</div><div class="card" style="margin-top:18px">
+<h2>B-5. 날짜별 결과 관리 · 선택 복사 · 카테고리 다운로드</h2>
+<div class="hint">원하는 카테고리만 보거나 날짜를 여러 개 체크할 수 있습니다. 한 날짜만 바로 복사할 수도 있고, 선택한 날짜만 ZIP으로 받거나 현재 카테고리 전체를 ZIP으로 받을 수도 있습니다.</div>
+<div class="categorybar" id="categoryBar">
+<button class="catbtn active" data-category="전체" onclick="setResultCategory('전체')">전체 <b id="filterCountAll">0</b></button>
+<button class="catbtn" data-category="연중" onclick="setResultCategory('연중')">연중 <b id="filterCountOrdinary">0</b></button>
+<button class="catbtn" data-category="기념일" onclick="setResultCategory('기념일')">기념일 <b id="filterCountMemorial">0</b></button>
+<button class="catbtn" data-category="축일" onclick="setResultCategory('축일')">축일 <b id="filterCountFeast">0</b></button>
+<button class="catbtn" data-category="주일" onclick="setResultCategory('주일')">주일 <b id="filterCountSunday">0</b></button>
+<button class="catbtn" data-category="대축일" onclick="setResultCategory('대축일')">대축일 <b id="filterCountSolemnity">0</b></button>
+</div>
+<div class="manager-actions">
+<button class="soft" onclick="selectVisibleResults(true)">현재 목록 전체 선택</button>
+<button class="soft" onclick="selectVisibleResults(false)">현재 목록 선택 해제</button>
+<button class="primary" onclick="copySelectedPosts()">선택 HTML 모두 복사</button>
+<button class="soft" onclick="copyCurrentCategoryPosts()">현재 카테고리 전체 복사</button>
+<button class="green" onclick="downloadSelectedPostsZip()">선택 날짜 TXT ZIP</button>
+<button class="purple" onclick="downloadCurrentCategoryZip()">현재 카테고리 ZIP</button>
+</div>
+<div class="selectedsummary" id="selectedCount">선택 0개</div>
+<div class="resultlist" id="resultManager"><div class="hint">먼저 날짜별 원문을 분석해주세요.</div></div>
+</div><div class="grid" style="margin-top:18px">
+<div class="card">
+<h2>B-6. 선택한 날짜 상세 확인</h2>
+<label>확인할 날짜</label><select id="postSelect" onchange="showSelectedPost()"><option value="">분석 후 날짜를 선택하세요.</option></select>
+<div class="notice" id="selectedPostMeta" style="margin-top:12px">선택한 날짜의 유형·누락 항목·이미지 연결 상태가 표시됩니다.</div>
+<div class="btns"><button class="soft" onclick="copyEl('generatedHtml')">이 날짜 HTML 복사</button><button class="green" onclick="downloadSelectedPost()">이 날짜 TXT 다운로드</button></div>
+</div>
+<div class="card">
+<h2>티스토리 HTML 미리보기 코드</h2>
+<pre class="previewbox" id="generatedHtml">아직 생성된 HTML이 없습니다.</pre>
+</div>
+</div><div class="panel"><button class="primary" data-next="seo">C. 제목 및 키워드 추출 →</button></div><div hidden=""><textarea id="calendarRaw"></textarea><textarea id="liturgicalClean"></textarea></div></section><section class="work-section legacy" id="seo">
+<div class="panel"><span class="eyebrow">C · SEO</span><h2>날짜별 제목 및 키워드 추출</h2><p>공통 전례력에서 제목과 A/키워드 세트를 자동으로 생성합니다. 월과 전례명은 A에서 변경하세요.</p><button class="primary" id="makeBoth">제목 + 키워드 한 번에 생성</button> <button data-next="calendar">A. 전례력 수정</button><p class="status" id="seoStatus"></p></div><div class="grid">
+<div class="card">
+<h2>제목 패턴 자동 생성</h2>
+<div class="hint">전례력 목록을 바탕으로 평일/주일에 필요한 항목 수를 달리해서 일자별 제목 세트를 만듭니다.</div>
+<div class="row"><div hidden=""><label>연도</label><input id="seoYear" readonly="" type="number" value="2026"/></div><div hidden=""><label>월</label><input id="seoMonth" max="12" min="1" readonly="" type="number" value="10"/></div></div>
+<label>전례력 목록</label>
+<textarea ...\"="" id="seoCalendar" placeholder="전례력 목록을 붙여넣으세요. 정리된 1: \" readonly="" rows="5" 굿뉴스="" 또는="" 원본도="" 인식합니다."="" 형식=""></textarea>
+<div class="btns"><button class="primary" onclick="makeTitles()">제목 세트 생성</button><button class="soft" onclick="copyEl('titleOutput')">복사</button><button class="green" onclick="downloadText('제목_목록.txt',$('titleOutput').innerText)">다운로드</button></div>
+<pre id="titleOutput">생성된 제목이 표시됩니다.</pre>
+</div>
+<div class="card">
+<h2>키워드 자동 생성</h2>
+<div class="hint">사용자가 주신 패턴대로 날짜 + 전례명 + 오늘의 묵상 + 매일미사 + 가톨릭 미사 + 신부님강론 조합을 만듭니다.</div>
+<div class="btns"><button class="primary" onclick="makeKeywords()">A + 키워드 생성</button><button class="soft" onclick="copyEl('keywordOutput')">복사</button><button class="green" onclick="downloadText('키워드_목록.txt',$('keywordOutput').innerText)">다운로드</button></div>
+<pre id="keywordOutput">생성된 A/키워드 결과가 표시됩니다.</pre>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<h2>GPT 프롬프트 묶음</h2>
+<div class="hint">전례력만 있으면 제목/키워드용 프롬프트를 재활용할 수 있도록 자동 작성합니다.</div>
+<div class="btns"><button class="primary" onclick="makeSeoPrompt()">프롬프트 생성</button><button class="soft" onclick="copyEl('seoPrompt')">복사</button></div>
+<pre id="seoPrompt">여기에 프롬프트가 표시됩니다.</pre>
+</div>
+</section></main><footer>말씀과함께 · 개인용 콘텐츠 제작실 | 이미지 코드와 제목은 오프라인, 전문 수집·Word/ZIP 외부 라이브러리는 인터넷 연결 필요</footer><div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='mass-studio-v1';
+const titles=['천주의 성모마리아 대축일','성 바실리오와 성 그레고리오 주교학자 기념','주님 공현 대축일','주님 공현 대축일후 월요일','주님 공현 대축일후 화요일','주님 공현 대축일후 수요일','주님 공현 대축일후 목요일','주님 공현 대축일후 금요일','주님 공현 대축일후 토요일','주님 세례 축일','연중 제1주간 월요일','연중 제1주간 화요일','연중 제1주간 수요일','연중 제1주간 목요일','연중 제1주간 금요일','연중 제1주간 토요일','연중 제2주일','연중 제2주간 월요일','연중 제2주간 화요일','연중 제2주간 수요일','성녀 아녜스 순교자 기념일','연중 제2주간 금요일','연중 제2주간 토요일','연중 제3주일','성 바오로 사도 회심축일','성 티모테오와 성 티토 기념일','연중 제3주간 수요일','성 토마스 아퀴나스 기념일','연중 제3주간 금요일','연중 제3주간 토요일','연중 제4주일'];
+const designDefaults={dateSize:40,litSize:35,maxWidth:500,dateY:242,litY:285,pad:5,textColor:'#ffffff',bgColor:'#000000',drawBg:true,zeroPad:false};
+const defaults=()=>({year:2027,month:1,psd:'C:/Users/jan27.psd',root:'C:/Users',autoFolder:true,customFolder:'C:/Users/27년1월전례이미지',dateFont:'C:/Users/전례력글꼴/Cafe24Ohsquare.ttf',litFont:'C:/Users/전례력글꼴/DXHanlgrumStd-Regular.otf',overwrite:false,...designDefaults,months:{'2027-1':{raw:titles.map((t,i)=>`${i+1}: ${t}`).join('\n'),rows:Object.fromEntries(titles.map((t,i)=>[i+1,{full:t,short:''}]))}}});
+const fields=['year','month','psd','root','autoFolder','customFolder','dateFont','litFont','overwrite',...Object.keys(designDefaults)];
+let s=defaults(), bg=null, dateFace='sans-serif', litFace='sans-serif', toastTimer;
+function validBackup(x){return x&&typeof x==='object'&&x.months&&typeof x.months==='object'&&!Array.isArray(x.months)&&Number.isInteger(x.year)&&x.year>=1900&&x.year<=9999&&Number.isInteger(x.month)&&x.month>=1&&x.month<=12&&Object.values(x.months).every(m=>m&&typeof m.raw==='string'&&m.rows&&typeof m.rows==='object'&&Object.values(m.rows).every(r=>r&&typeof r.full==='string'&&typeof r.short==='string'));}
+try{const old=JSON.parse(localStorage.getItem(KEY));if(validBackup(old))s={...defaults(),...old};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('saveStatus').textContent='이 브라우저에 자동 저장됨';}catch(e){$('saveStatus').textContent='자동 저장 불가 · 설정 백업을 사용하세요';}}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2800);}
+function key(){return `${s.year}-${s.month}`;}function data(){return s.months[key()]??(s.months[key()]={raw:'',rows:{}});}function days(){return new Date(s.year,s.month,0).getDate();}
+function pathClean(v){return String(v??'').trim().replace(/^"(.*)"$/,'$1').replace(/^'(.*)'$/,'$1').replace(/\\/g,'/');}
+function output(){const root=pathClean(s.root).replace(/\/+$/,'');return s.autoFolder?`${root}/${String(s.year%100).padStart(2,'0')}년${s.month}월전례이미지`:pathClean(s.customFolder);}
+function safe(v){return v.replace(/[<>:"/\\|?*\x00-\x1f]/g,'').trim();}function fullName(d){return safe(`${s.year}년 ${s.month}월 ${d}일 매일미사 ${data().rows[d]?.full.trim()||''} 오늘의 묵상.png`);}
+function missing(){return Array.from({length:days()},(_,i)=>i+1).filter(d=>!data().rows[d]?.full.trim());}
+function options(el,values,selected,fmt){el.replaceChildren(...values.map(v=>{let o=document.createElement('option');o.value=v;o.textContent=fmt(v);return o;}));el.value=selected;}
+options($('month'),Array.from({length:12},(_,i)=>i+1),s.month,v=>v+'월');
+function loadFields(){for(const id of fields){const el=$(id);if(el.type==='checkbox')el.checked=Boolean(s[id]);else el.value=s[id];}$('raw').value=data().raw;renderRows();refresh();}
+function updateInfo(){$('outputPath').textContent=output();$('monthDays').textContent=`${s.year}년 ${s.month}월 · 총 ${days()}일`; $('customBox').hidden=s.autoFolder;}
+function renderRows(){const body=$('rows');body.replaceChildren();for(let d=1;d<=days();d++){const tr=document.createElement('tr'), td=document.createElement('td');td.textContent=d+'일';tr.append(td);const r=data().rows[d]??{full:'',short:''};for(const prop of ['full','short']){const cell=document.createElement('td'),input=document.createElement('input');input.value=r[prop];input.placeholder=prop==='short'?'전체 전례명 사용':'전례명 입력';input.setAttribute('aria-label',`${d}일 ${prop==='full'?'전체 전례명':'이미지 제목'}`);input.addEventListener('input',()=>{const row=data().rows[d]??(data().rows[d]={full:'',short:''});row[prop]=input.value;tr.classList.toggle('missing',!row.full.trim());save();refresh();});cell.append(input);tr.append(cell);}tr.classList.toggle('missing',!r.full.trim());body.append(tr);}const old=Number($('previewDay').value)||1;options($('previewDay'),Array.from({length:days()},(_,i)=>i+1),Math.min(old,days()),v=>v+'일');}
+for(const id of fields){$(id).addEventListener(['year','month'].includes(id)?'change':'input',()=>{const el=$(id);if(['year','month'].includes(id)){if(!el.checkValidity()||!Number.isInteger(Number(el.value))||!el.value){el.value=s[id];toast('올바른 연도와 월을 입력하세요.');return;}s[id]=Number(el.value);$('raw').value=data().raw;$('parseMsg').textContent='';renderRows();}else{s[id]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:Number(el.value)):el.value;}save();refresh();});}
+$('raw').addEventListener('input',()=>{data().raw=$('raw').value;save();$('parseMsg').textContent='원본 수정됨 · 아래 목록에 적용하려면 정리 및 적용을 누르세요.';});
+function cleanTitle(t){return t.replace(/^[\s"'“‘]+|[\s"'”’,，]+$/g,'').replace(/\(\s*(?:자|백|홍|녹|흑|장미|보|금|은|자색|백색|홍색|녹색|흑색|장미색)\s*\)/g,'').replace(/\s+[A-Za-z][\s\S]*$/,'').replace(/[A-Za-z]+(?:[’'\-][A-Za-z]+)*/g,'').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').replace(/^[\s,;:|·–—-]+|[\s,;:|·–—-]+$/g,'').trim();}
+function parseRaw(raw,year,month,last){const out={},issues=[],dupes=[];let pending=null;for(const [i,original] of raw.split(/\r?\n/).entries()){let line=original.trim();if(!line||/^[{}\[\],]+$/.test(line)||/^liturgical_calendar\s*=/.test(line))continue;let m,d,t; if((m=line.match(/^(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*(.*)$/))){if(+m[1]!==year||+m[2]!==month){issues.push(`${i+1}행: 선택 월과 다른 날짜`);pending=null;continue;}d=+m[3];t=m[4];}else if((m=line.match(/^(\d{1,2})월\s*(\d{1,2})일\s*(.*)$/))){if(+m[1]!==month){issues.push(`${i+1}행: 선택 월과 다른 날짜`);pending=null;continue;}d=+m[2];t=m[3];}else if((m=line.match(/^["']?(\d{1,2})["']?\s*(?:[:.]|일\s*|\s+)\s*(.*)$/))){d=+m[1];t=m[2];}else if(/^\d{1,2}$/.test(line)){d=+line;t='';}else{if(pending!==null&&/[가-힣]/.test(line)&&!out[pending]){out[pending]=cleanTitle(line);pending=null;}else if(/[가-힣]/.test(line)&&cleanTitle(line))issues.push(`${i+1}행: 날짜 없는 한글 문장`);continue;}
+if(d<1||d>last){issues.push(`${i+1}행: ${d}일은 해당 월에 없음`);pending=null;continue;}if(Object.hasOwn(out,d)||pending===d){dupes.push(d);pending=null;continue;} t=cleanTitle(t.replace(/^\s*\([월화수목금토일](?:요일)?\)\s*/, '').replace(/^(?:\(?[월화수목금토일](?:요일)?\)?\s+)(?=\(?[자백홍녹]|[가-힣])/,'').replace(/^매일미사\s+/,'').replace(/\s+오늘의 묵상\s*[,，]?$/,''));if(!t||!/[가-힣]/.test(t)){pending=d;continue;}out[d]=t;pending=null;}
+return {out,issues,dupes};}
+$('parse').onclick=()=>{const r=parseRaw($('raw').value,s.year,s.month,days());const count=Object.keys(r.out).length;if(!count){$('parseMsg').textContent='인식된 날짜가 없습니다. 날짜: 전례명 형식 또는 GPT 요청문을 사용하세요. 기존 목록은 유지했습니다.';return;}if(r.dupes.length||r.issues.length){$('parseMsg').textContent=`적용 전 확인 필요: 중복 ${r.dupes.join(', ')||'없음'} / ${r.issues.join(' · ')||'기타 문제 없음'}. 원본을 수정하고 다시 적용하세요. 기존 목록 유지.`;return;}if(Object.values(data().rows).some(x=>x.full.trim())&&!confirm('현재 월의 전례명 목록을 새 목록으로 교체할까요? 동일한 전체 제목의 이미지용 제목은 유지됩니다.'))return;const old=data().rows;data().rows=Object.fromEntries(Object.entries(r.out).map(([d,t])=>[d,{full:t,short:old[d]?.full===t?old[d].short:''}]));$('parseMsg').textContent=`${count}일 적용 완료. 누락된 날짜와 전례명을 확인하세요.`;renderRows();save();refresh();};
+$('clearRows').onclick=()=>{if(confirm('현재 월의 원본과 전례명 목록을 모두 비울까요?')){s.months[key()]={raw:'',rows:{}};$('raw').value='';$('parseMsg').textContent='';renderRows();save();refresh();}};
+const prompt=()=>`${s.year}년 ${s.month}월 가톨릭 매일미사 전례력입니다. 영어, 전례색 표시 (자)/(백)/(홍)/(녹) 등을 제거하고, 날짜별 전체 전례명을 그대로 보존해 주세요. 대축일·축일·기념일을 생략하지 말고, 임의로 축약하지 마세요. 날짜가 누락되거나 중복되지 않도록 확인한 후 1: "전례명", 형식으로 한 줄씩 ${days()}일까지 작성해 주세요. 설명 없이 목록만 출력해 주세요.\n\n[전례력 원문 붙여넣기]`;
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했습니다.');}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();toast(ok?'복사했습니다.':'복사가 제한되었습니다. 텍스트를 직접 선택하거나 다운로드하세요.');}}
+function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('copyPrompt').onclick=()=>copy(prompt());$('copyDict').onclick=()=>copy(Array.from({length:days()},(_,i)=>i+1).filter(d=>data().rows[d]?.full.trim()).map(d=>`    ${d}: ${JSON.stringify(data().rows[d].full.trim())},`).join('\n'));
+$('backup').onclick=()=>download('mass_studio_settings.json',JSON.stringify(s,null,2),'application/json');$('restore').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!validBackup(x))throw Error('지원하지 않는 백업 형식');if(confirm('현재 설정과 월별 목록을 백업 내용으로 교체할까요?')){s={...defaults(),...x};loadFields();save();toast('백업을 불러왔습니다.');}}catch(err){toast('백업 불러오기 실패: '+err.message);}e.target.value='';};$('reset').onclick=()=>{if(confirm('저장된 모든 월별 설정과 목록을 2027년 1월 예시로 초기화할까요? 먼저 백업하는 것을 권장합니다.')){s=defaults();loadFields();save();toast('초기화했습니다.');}};
+function showTab(id){document.querySelectorAll('.work-section').forEach(el=>el.classList.toggle('active',el.id===id));const isA=!['article','seo'].includes(id);document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('active',el.dataset.tab===(isA?'calendar':id)));$('aSteps').hidden=!isA;document.querySelectorAll('#aSteps button').forEach(el=>el.classList.toggle('current',el.dataset.next===id));refresh();if(window.syncLegacy)window.syncLegacy();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-tab],[data-next]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab||b.dataset.next));document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+$('designReset').onclick=()=>{Object.assign(s,designDefaults);for(const id of Object.keys(designDefaults)){const el=$(id);if(el.type==='checkbox')el.checked=s[id];else el.value=s[id];}save();refresh();};$('previewDay').onchange=()=>renderPreview();$('previewBg').onchange=e=>{const file=e.target.files[0];if(!file)return;const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{bg=im;URL.revokeObjectURL(u);renderPreview();};im.onerror=()=>{URL.revokeObjectURL(u);toast('이미지를 열 수 없습니다.');};im.src=u;};$('removeBg').onclick=()=>{bg=null;$('previewBg').value='';renderPreview();};
+async function loadFont(e,isDate){const f=e.target.files[0];if(!f)return;try{const name=(isDate?'DatePreview':'LitPreview')+Date.now();const face=new FontFace(name,await f.arrayBuffer());await face.load();document.fonts.add(face);if(isDate)dateFace=name;else litFace=name;renderPreview();}catch(err){toast('미리보기 글꼴을 불러오지 못했습니다.');}}$('previewDateFont').onchange=e=>loadFont(e,true);$('previewLitFont').onchange=e=>loadFont(e,false);
+function imageDate(d){const fmt=n=>s.zeroPad?String(n).padStart(2,'0'):n;return `${s.year}년 ${fmt(s.month)}월 ${fmt(d)}일`;}
+function renderPreview(){const c=$('canvas'),w=bg?bg.naturalWidth:600,h=bg?bg.naturalHeight:400;if(w*h>20000000){$('previewStatus').textContent='미리보기 이미지가 너무 큽니다. 2천만 픽셀 이하로 줄여 주세요.';return;}c.width=w;c.height=h;const ctx=c.getContext('2d');if(bg)ctx.drawImage(bg,0,0);else{ctx.fillStyle='#dfe9df';ctx.fillRect(0,0,w,h);ctx.fillStyle='#baccc0';ctx.beginPath();ctx.arc(w/2,105,55,0,Math.PI*2);ctx.fill();ctx.fillStyle='#6e8576';ctx.fillRect(w/2-8,65,16,80);ctx.fillRect(w/2-30,86,60,15);ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('오늘의 묵상',w/2,195);}const d=Number($('previewDay').value)||1;const r=data().rows[d]||{};function draw(t,y,size,face){size=Math.max(10,Number(size)||10);const limit=Math.max(10,Math.min(Number(s.maxWidth)||10,w-2*(Number(s.pad)||0)));ctx.font=`${size}px ${face}`;while(ctx.measureText(t).width>limit&&size>10){ctx.font=`${--size}px ${face}`;}const width=ctx.measureText(t).width,p=Number(s.pad)||0;ctx.textAlign='center';ctx.textBaseline='top';if(s.drawBg){ctx.fillStyle=s.bgColor;ctx.fillRect((w-width)/2-p,y-p,width+2*p,size+2*p);}ctx.fillStyle=s.textColor;ctx.fillText(t,w/2,y);}draw(imageDate(d),Number(s.dateY)||0,s.dateSize,dateFace);draw(r.short?.trim()||r.full?.trim()||'전례명을 입력하세요',Number(s.litY)||0,s.litSize,litFace);$('previewStatus').textContent=`${w} × ${h}px · ${bg?'선택한 배경':'예시 배경'} · 실제 출력과 차이가 있을 수 있음`;}
+const pyString=v=>JSON.stringify(String(v));
+function generatePy(){const rows=data().rows;const dict=prop=>Array.from({length:days()},(_,i)=>i+1).map(d=>`    ${d}: ${pyString(prop==='full'?(rows[d]?.full.trim()||''):(rows[d]?.short.trim()||rows[d]?.full.trim()||''))},`).join('\n');return `# -*- coding: utf-8 -*-
+# 매일미사 이미지 자동화 마스터 코드
+import os
+import calendar
+from datetime import date
+from psd_tools import PSDImage
+from PIL import ImageDraw, ImageFont
+
+# 1. 제작 설정
+YEAR = ${s.year}
+MONTH = ${s.month}
+PSD_PATH = ${pyString(pathClean(s.psd))}
+OUTPUT_DIR = ${pyString(output())}
+DATE_FONT = ${pyString(pathClean(s.dateFont))}
+LIT_FONT = ${pyString(pathClean(s.litFont))}
+DATE_SIZE = ${s.dateSize}
+LIT_SIZE = ${s.litSize}
+MAX_WIDTH = ${s.maxWidth}
+DATE_Y = ${s.dateY}
+LIT_Y = ${s.litY}
+PADDING = ${s.pad}
+TEXT_COLOR = ${pyString(s.textColor)}
+BACKGROUND_COLOR = ${pyString(s.bgColor)}
+DRAW_BACKGROUND = ${s.drawBg?'True':'False'}
+ZERO_PAD_IMAGE_DATE = ${s.zeroPad?'True':'False'}
+OVERWRITE = ${s.overwrite?'True':'False'}
+
+# 2. 파일명에 사용할 전체 전례명
+FULL_TITLES = {
+${dict('full')}
+}
+
+# 3. 이미지에 들어갈 전례명
+IMAGE_TITLES = {
+${dict('short')}
+}
+
+# 아래는 자동 처리 기능입니다.
+def get_liturgical_text(day):
+    return IMAGE_TITLES.get(day, '')
+
+
+def sanitize_filename(name):
+    invalid = '<>:"/\\\\|?*'
+    return ''.join(c for c in name if c not in invalid and ord(c) >= 32).strip()
+
+
+def check_files():
+    for label, path in [('PSD', PSD_PATH), ('날짜 글꼴', DATE_FONT), ('전례명 글꼴', LIT_FONT)]:
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f'{label} 파일을 찾을 수 없습니다: {path}')
+
+
+def draw_centered(draw, image_width, text, y, font_path, max_size):
+    size = max_size
+    limit = min(MAX_WIDTH, image_width - 2 * PADDING)
+    if limit <= 0:
+        raise ValueError('배경 여백 또는 최대 너비를 확인하세요.')
+    while True:
+        font = ImageFont.truetype(font_path, size)
+        left, top, right, bottom = draw.textbbox((0, 0), text, font=font)
+        width = right - left
+        if width <= limit or size <= 10:
+            break
+        size -= 1
+    if width > limit:
+        raise ValueError(f'텍스트가 너무 깁니다: {text}')
+    # 기존 코드처럼 X 중앙 정렬, Y좌표 직접 설정
+    x = (image_width - width) // 2
+    if DRAW_BACKGROUND:
+        draw.rectangle([x - PADDING, y - PADDING, x + width + PADDING,
+                        y + bottom - top + PADDING], fill=BACKGROUND_COLOR)
+    draw.text((x, y), text, font=font, fill=TEXT_COLOR)
+
+
+def main():
+    check_files()
+    last_day = calendar.monthrange(YEAR, MONTH)[1]
+    for day in range(1, last_day + 1):
+        if not FULL_TITLES.get(day, '').strip() or not IMAGE_TITLES.get(day, '').strip():
+            raise ValueError(f'{day}일 전례명이 누락되었습니다.')
+    psd = PSDImage.open(PSD_PATH)
+    base = psd.composite()
+    if base is None:
+        raise ValueError('PSD 합성 이미지를 읽을 수 없습니다.')
+    base = base.convert('RGBA')
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    created = skipped = 0
+    print(f'저장 위치: {OUTPUT_DIR}')
+    for day in range(1, last_day + 1):
+        current = date(YEAR, MONTH, day)
+        file_date = f'{current.year}년 {current.month}월 {current.day}일'
+        image_date = (current.strftime('%Y년 %m월 %d일') if ZERO_PAD_IMAGE_DATE else file_date)
+        filename = sanitize_filename(f'{file_date} 매일미사 {FULL_TITLES[day]} 오늘의 묵상.png')
+        path = os.path.join(OUTPUT_DIR, filename)
+        if os.path.exists(path) and not OVERWRITE:
+            print(f'건너뜀 (이미 존재): {filename}')
+            skipped += 1
+            continue
+        image = base.copy()
+        draw = ImageDraw.Draw(image)
+        draw_centered(draw, image.width, image_date, DATE_Y, DATE_FONT, DATE_SIZE)
+        draw_centered(draw, image.width, get_liturgical_text(day), LIT_Y, LIT_FONT, LIT_SIZE)
+        image.save(path, 'PNG')
+        created += 1
+        print(f'저장 완료: {filename}')
+    print(f'완료: 생성 {created}개 / 건너뜀 {skipped}개')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        print(f'오류 발생: {exc}')
+        raise SystemExit(1)
+`;}
+function errors(){let e=[];if(missing().length)e.push('전례명 누락: '+missing().join(', ')+'일');for(const [id,label] of [['psd','PSD 경로'],['dateFont','날짜 글꼴 경로'],['litFont','전례명 글꼴 경로'],[s.autoFolder?'root':'customFolder','저장 경로']]){if(!pathClean(s[id]))e.push(label+'를 입력하세요.');}for(const id of ['dateSize','litSize','maxWidth','dateY','litY','pad']){const el=$(id);if(s[id]===null||!Number.isInteger(s[id])||!el.checkValidity())e.push(el.previousElementSibling.textContent+' 확인');}for(const id of ['textColor','bgColor'])if(!/^#[0-9a-f]{6}$/i.test(s[id]))e.push('색상 설정 확인');return e;}
+function refresh(){updateInfo();const m=missing();$('rowStatus').textContent=m.length?`입력 ${days()-m.length}/${days()}일 · 누락: ${m.join(', ')}일`:`총 ${days()}일 입력 완료 · 실제 전례명은 원문과 대조하세요.`;$('rowStatus').className=m.length?'bad':'good';$('promptText').textContent=prompt();const e=errors();$('validation').textContent=e.length?e.join(' / '):`준비 완료 · ${days()}개 PNG 파일 생성용 코드 · ${s.overwrite?'기존 파일 덮어쓰기':'기존 파일 건너뛰기'}`;$('validation').className=e.length?'bad':'good';for(const id of ['makeFullCode','downloadPy','copyPy','copyNames'])$(id).disabled=e.length>0;$('names').replaceChildren(...Array.from({length:days()},(_,i)=>i+1).filter(d=>data().rows[d]?.full.trim()).map(d=>{const el=document.createElement('li');el.textContent=fullName(d);return el;}));$('code').textContent=e.length?'설정을 완료하면 코드가 표시됩니다.':generatePy();renderPreview();$('commonStatus').textContent=`${s.year}년 ${s.month}월 · 전례력 ${days()-m.length}/${days()}일`;if($('functionCode').textContent.startsWith('#'))$('functionCode').textContent=m.length?'함수 코드 생성 버튼을 누르세요.':functionCode();if(window.syncLegacy)window.syncLegacy();}
+$('downloadPy').onclick=()=>{if(!errors().length)download('generate_images.py',generatePy(),'text/x-python;charset=utf-8');};$('copyPy').onclick=()=>{if(!errors().length)copy(generatePy());};$('copyNames').onclick=()=>{if(!errors().length)copy(Array.from({length:days()},(_,i)=>fullName(i+1)).join('\n'));};loadFields();save();
+
+function sharedCalendar(){return Array.from({length:days()},(_,i)=>i+1).filter(d=>data().rows[d]?.full.trim()).map(d=>({day:d,name:data().rows[d].full.trim(),short:data().rows[d].short.trim()||data().rows[d].full.trim()}));}
+function functionCode(){return `# ${s.year}년 ${s.month}월 이미지용 전례력\ndef get_liturgical_text(day):\n    liturgical_calendar = {\n${sharedCalendar().map(r=>`        ${r.day}: ${pyString(r.short)},`).join('\n')}\n    }\n    return liturgical_calendar.get(day, "")\n`;}
+function showFunction(){if(missing().length){toast('누락된 전례명을 먼저 채워 주세요.');return false;}$('functionCode').textContent=functionCode();return true;}
+$('makeFullCode').onclick=()=>{if(errors().length){toast('전례력과 파일 설정을 확인하세요.');return;}refresh();$('code').closest('details').open=true;$('code').scrollIntoView({behavior:'smooth',block:'nearest'});toast('전체 코드 생성 완료');};$('makeFunction').onclick=showFunction;$('copyFunction').onclick=()=>{if(showFunction())copy(functionCode());};$('downloadFunction').onclick=()=>{if(showFunction())download('liturgical_function.py',functionCode(),'text/x-python;charset=utf-8');};
+</script><script>(function(){
+const $=id=>document.getElementById(id);
+function daysInMonth(y,m){return new Date(y,m,0).getDate();}
+function parseCalendar(){return sharedCalendar();}
+function extractCode(){return "# -*- coding: utf-8 -*-\nfrom pathlib import Path\nfrom datetime import date, timedelta\nimport calendar\nimport time\nimport requests\nfrom bs4 import BeautifulSoup\nfrom docx import Document\n\nYEAR, MONTH = @YEAR@, @MONTH@\nBASE_URL = \"https://missa.cbck.or.kr/DailyMissa/{}\"\nOUTPUT = Path(__file__).resolve().parent / f\"{MONTH}월 ({YEAR % 100:02d}년) 자동화 글저장.docx\"\nlast = calendar.monthrange(YEAR, MONTH)[1]\ndoc = Document()\ndoc.add_heading('Extracted Text', level=1)\nfailed = []\nwith requests.Session() as session:\n    session.headers.update({'User-Agent': 'Mozilla/5.0'})\n    for day in range(1, last + 1):\n        stamp = date(YEAR, MONTH, day).strftime('%Y%m%d')\n        try:\n            response = session.get(BASE_URL.format(stamp), timeout=20)\n            response.raise_for_status()\n            soup = BeautifulSoup(response.content, 'html.parser')\n            elements = soup.select('div.col-12.col-12-xsmall, p.col-12.col-12-xsmall')\n            # 원래 선택자를 유지하고, 중첩된 요소의 중복 추출을 피합니다.\n            selected = {id(e) for e in elements}\n            elements = [e for e in elements if not any(id(p) in selected for p in e.parents)]\n            lines = [(e.get_text('\\n', strip=True), 'title-block' in e.get('class', [])) for e in elements]\n            lines = [(t,h) for t,h in lines if t]\n            combined = '\\n'.join(t for t,h in lines)\n            if not lines or not any(k in combined for k in ('제1독서','제1 독서','복음','오늘의 묵상')):\n                raise ValueError('매일미사 본문을 확인할 수 없습니다. 미게시 또는 페이지 구조 변경 가능성')\n            doc.add_paragraph(f'===DATE:{stamp}===')\n            for text, heading in lines:\n                if heading:\n                    doc.add_heading(text, level=3)\n                else:\n                    for line in text.splitlines():\n                        doc.add_paragraph(line)\n            doc.add_paragraph('===ENDDATE===')\n            print(f'수집 완료: {stamp}')\n        except (requests.RequestException, ValueError) as exc:\n            failed.append(f'{stamp}: {exc}')\n            print(f'수집 실패: {stamp} - {exc}')\n        finally:\n            time.sleep(1)\nif len(failed) < last:\n    doc.save(OUTPUT)\n    print(f'Word 저장: {OUTPUT}')\nelse:\n    print('수집 성공한 날짜가 없어 Word 파일을 만들지 않았습니다.')\nif failed:\n    report = OUTPUT.with_suffix('.실패목록.txt')\n    report.write_text('\\n'.join(failed), encoding='utf-8')\n    print(f'실패 {len(failed)}일 / 확인: {report}')\n".replace('@YEAR@',s.year).replace('@MONTH@',s.month);}
+function makePython(){
+ if(missing().length){toast('A에서 전례력을 먼저 완성하세요.');return;}
+ $('pythonCode').textContent=extractCode();
+}
+const MASS_ROLE_LABELS={thumb:'대표 이미지',first:'제1독서',psalm:'화답송',second:'제2독서',gospel:'복음',reflection:'오늘의 묵상'};
+let massDays=[];
+let massPosts=[];
+let resultCategory='전체';
+const selectedPostKeys=new Set();
+let imageCommon={};
+let imageByDate={};
+
+async function readDocx(e){
+  const f=e.target.files[0]; if(!f) return;
+  const buf=await f.arrayBuffer();
+  try{
+    const r=await mammoth.extractRawText({arrayBuffer:buf});
+    $('rawText').value=r.value;
+    inspectLoadedSource();
+    if($('publishTitles').value.trim()) buildAllDailyHtml();
+  }catch(err){
+    if($('sourceReadStatus')) $('sourceReadStatus').innerText='DOCX 읽기 실패: '+err.message;
+    alert('DOCX 읽기에 실패했습니다: '+err.message)
+  }
+}
+
+function pad2(n){return String(n).padStart(2,'0')}
+function makeDateKey(y,m,d){return `${y}-${pad2(m)}-${pad2(d)}`}
+function escapeHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function stripTags(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim()}
+function normalizePastedHtml(s){return String(s||'').replace(/\\</g,'<').replace(/\\>/g,'>').replace(/\\_/g,'_')}
+
+function fillPublishTitlesFromCalendar(){
+  const y=+$('year').value, m=+$('month').value;
+  const rows=sharedCalendar();
+  if(missing().length){toast('A에서 전례력을 먼저 완성하세요.');return;}
+  $('publishTitles').value=titleLines(y,m,rows);
+  inspectLoadedSource();
+  if($('rawText').value.trim()) buildAllDailyHtml();
+}
+
+function parsePublishTitles(text){
+  const map={};
+  for(const raw of String(text||'').split(/\n+/)){
+    const line=raw.trim().replace(/^[-*\s]+/,'').replace(/\*+$/,'').trim(); if(!line) continue;
+    const m=line.match(/^(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s+매일미사\s+(.+?)\s+(오늘의\s*묵상|제1독서|화답송|제2독서|복음)\s*$/);
+    if(!m) continue;
+    const key=makeDateKey(+m[1],+m[2],+m[3]);
+    const roleText=m[5].replace(/\s+/g,'');
+    const role=roleText==='제1독서'?'first':roleText==='화답송'?'psalm':roleText==='제2독서'?'second':roleText==='복음'?'gospel':'reflection';
+    if(!map[key]) map[key]={key,year:+m[1],month:+m[2],day:+m[3],base:`${m[1]}년 ${+m[2]}월 ${+m[3]}일 매일미사 ${m[4].trim()}`,roles:new Set(),labels:{}};
+    map[key].roles.add(role);
+    map[key].labels[role]=line;
+  }
+  return map;
+}
+
+function inspectPublishTitles(){
+  const map=parsePublishTitles($('publishTitles').value);
+  const days=Object.values(map).sort((a,b)=>a.key.localeCompare(b.key));
+  const counts={'연중':0,'기념일':0,'축일':0,'주일':0,'대축일':0};
+  days.forEach(meta=>{
+    const type=determinePostType(meta.base,meta.roles,{second:[]});
+    if(counts[type]!==undefined) counts[type]++;
+  });
+  if($('publishTitleStatus')) $('publishTitleStatus').innerHTML=`<b>제목 ${days.length}일 인식</b> · 연중 ${counts['연중']} · 기념일 ${counts['기념일']} · 축일 ${counts['축일']} · 주일 ${counts['주일']} · 대축일 ${counts['대축일']}${days.length?`<br><span class="mini">${days.map(d=>d.key).join(', ')}</span>`:''}`;
+  inspectLoadedSource();
+}
+
+function splitLegacyMonthlySource(src,titleMap={}){
+  const lines=String(src||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(lines[0]==='Extracted Text') lines.shift();
+
+  // 구버전 Word는 날짜 마커가 없으므로 하루의 마지막 '오늘의 묵상' + 다음 본문 문단을
+  // 하루 경계로 사용한다. 실제 월간 Word의 순서를 그대로 1일, 2일 ... 에 대응시킨다.
+  const chunks=[];
+  let startIndex=0;
+  for(let i=0;i<lines.length;i++){
+    if(/^오늘의\s*묵상$/.test(lines[i])){
+      let reflectionBodyIndex=i+1;
+      while(reflectionBodyIndex<lines.length && !lines[reflectionBodyIndex].trim()) reflectionBodyIndex++;
+      if(reflectionBodyIndex<lines.length){
+        const chunk=lines.slice(startIndex,reflectionBodyIndex+1).join('\n').trim();
+        if(chunk) chunks.push(chunk);
+        startIndex=reflectionBodyIndex+1;
+        i=reflectionBodyIndex;
+      }
+    }
+  }
+  if(!chunks.length) return [];
+
+  // 5-2가 일부 날짜만 인식되어도 Word 원문 날짜를 버리지 않는다.
+  const y=+$('year').value || +(Object.keys(titleMap)[0]||'').slice(0,4) || new Date().getFullYear();
+  const m=+$('month').value || +(Object.keys(titleMap)[0]||'').slice(5,7) || 1;
+  return chunks.map((text,idx)=>({key:makeDateKey(y,m,idx+1),text,source:'legacy-reflection-sequence'}));
+}
+function splitMonthlySource(text,titleMap={}){
+  const src=String(text||'').replace(/\r/g,'');
+  const blocks=[];
+  const validKeys=new Set(Object.keys(titleMap||{}));
+
+  // 새 extract_missa.py 형식: 날짜 마커가 있는 경우 최우선.
+  const marker=/===DATE:(\d{8})===([\s\S]*?)(?====ENDDATE===|===DATE:|$)/g;
+  let mm;
+  while((mm=marker.exec(src))){
+    const d=mm[1];
+    const key=`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`;
+    if(!validKeys.size || validKeys.has(key)) blocks.push({key,text:mm[2].trim(),source:'marker'});
+  }
+  if(/===DATE:\d{8}===/.test(src)) return dedupeBlocks(blocks);
+
+  // 날짜만 별도 행으로 들어간 Word 형식.
+  const lines=src.split('\n');
+  let current=null;
+  const byKey={};
+  for(const raw of lines){
+    const line=raw.trim();
+    if(!line){ if(current) byKey[current].push(''); continue; }
+    let key=null;
+    let m=line.match(/^(\d{4})(\d{2})(\d{2})$/);
+    if(m) key=`${m[1]}-${m[2]}-${m[3]}`;
+    if(!key){
+      m=line.match(/^(\d{4})년\s*0?(\d{1,2})월\s*0?(\d{1,2})일(?:\s+(?:월|화|수|목|금|토|일)요일)?\s*$/);
+      if(m) key=makeDateKey(+m[1],+m[2],+m[3]);
+    }
+    if(key && validKeys.size && !validKeys.has(key)) key=null;
+    if(key){
+      current=key;
+      if(!byKey[current]) byKey[current]=[];
+      continue;
+    }
+    if(current) byKey[current].push(raw);
+  }
+  const result=Object.keys(byKey).sort().map(key=>({key,text:byKey[key].join('\n').trim(),source:'date-heading'}));
+  if(result.length) return dedupeBlocks(result);
+
+  // 구버전 Word: 날짜 행 자체가 전혀 없는 월간 연속 문서.
+  // 5-2의 날짜 목록과 '오늘의 묵상' 하루 끝점을 결합해 날짜별로 복원한다.
+  return dedupeBlocks(splitLegacyMonthlySource(src,titleMap));
+}
+
+function dedupeBlocks(blocks){
+  const map=new Map();
+  for(const b of blocks){
+    if(!map.has(b.key)) map.set(b.key,{...b});
+    else if((b.text||'').length>(map.get(b.key).text||'').length) map.set(b.key,{...b});
+  }
+  return [...map.values()].sort((a,b)=>a.key.localeCompare(b.key));
+}
+
+function inspectLoadedSource(){
+  const titleMap=parsePublishTitles($('publishTitles').value);
+  const blocks=splitMonthlySource($('rawText').value,titleMap);
+  const titleCount=Object.keys(titleMap).length;
+  const keys=blocks.map(b=>b.key);
+  if(!$('sourceReadStatus')) return;
+  const methods=[...new Set(blocks.map(b=>b.source))].join(', ')||'-';
+  $('sourceReadStatus').innerHTML=`<b>Word 읽기 완료</b> · 원문 ${$('rawText').value.length.toLocaleString()}자 · 날짜 경계 <b>${blocks.length}일</b>${titleCount?` · 5-2 제목 ${titleCount}일`:''} · 분리방식 ${methods}${keys.length?`<br><span class="mini">인식 날짜: ${keys.join(', ')}</span>`:''}`;
+}
+
+function parseMassHeading(line,hasReading){
+  const s=String(line||'').replace(/\u00a0/g,' ').trim();
+  if(!s) return null;
+
+  if(/복음\s*환호송/.test(s)) return {role:'ignore',payload:''};
+  if(/^(입당송|본기도|예물\s*기도|감사송|영성체송|영성체\s*후\s*묵상|영성체\s*후\s*기도|보편\s*지향\s*기도)/.test(s)) return {role:'ignore',payload:''};
+  if(/^오늘\s*전례\s*$/.test(s)) return {role:'intro',payload:''};
+  if(/^초대문\s*:/.test(s)) return {role:'intro',payload:s.replace(/^초대문\s*:\s*/,'')};
+
+  let m=s.match(/^제1독서\s*(.*)$/);
+  if(!m) m=s.match(/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s+매일미사\s+.+?\s+제1독서\s*$/);
+  if(m) return {role:'first',payload:(m[1]||'').trim()};
+  m=s.match(/^화답송\s*(.*)$/);
+  if(!m) m=s.match(/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s+매일미사\s+.+?\s+화답송\s*$/);
+  if(m) return {role:'psalm',payload:(m[1]||'').trim()};
+  m=s.match(/^제2독서\s*(.*)$/);
+  if(!m) m=s.match(/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s+매일미사\s+.+?\s+제2독서\s*$/);
+  if(m) return {role:'second',payload:(m[1]||'').trim()};
+  m=s.match(/^복음\s*(.*)$/);
+  if(!m) m=s.match(/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s+매일미사\s+.+?\s+복음\s*$/);
+  if(m && !/복음\s*환호송/.test(s)) return {role:'gospel',payload:(m[1]||'').trim()};
+  if(/^오늘의\s*묵상\s*$/.test(s) || /^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s+매일미사\s+.+?\s+오늘의\s*묵상\s*$/.test(s)) return {role:hasReading?'reflection':'pageTitle',payload:''};
+  return null;
+}
+
+function parseLiturgicalText(text){
+  const out={intro:[],first:[],psalm:[],second:[],gospel:[],reflection:[],author:''};
+  let current='pre', hasReading=false;
+  const lines=String(text||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+  for(const line of lines){
+    if(/^Extracted Text$/i.test(line)) continue;
+    if(/^===/.test(line) || /^\d{8}$/.test(line)) continue;
+    if(/^\d{4}년\s*0?\d{1,2}월\s*0?\d{1,2}일(?:\s+\S+요일)?\s*$/.test(line)) continue;
+
+    const head=parseMassHeading(line,hasReading);
+    if(head){
+      const role=head.role;
+      if(role==='first') hasReading=true;
+      if(role==='pageTitle'){current='pre';continue;}
+      current=role;
+      if((role==='first'||role==='psalm'||role==='second'||role==='gospel'||role==='intro') && head.payload){
+        out[role].push(head.payload);
+      }
+      continue;
+    }
+
+    if(/\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s+매일미사/.test(line) && /(오늘의\s*묵상|제1독서|화답송|제2독서|복음)\s*$/.test(line)) continue;
+
+    if(current==='intro' || (current==='pre' && !hasReading)){
+      if(!/^(매일미사|전례력|색상|오늘의 미사|Extracted Text)/.test(line)) out.intro.push(line);
+    }else if(out[current]){
+      out[current].push(line);
+    }
+  }
+
+  const reflectionJoined=out.reflection.join('\n');
+  const am=reflectionJoined.match(/(\([^()\n]{1,100}신부(?:님)?\))\s*$/);
+  if(am) out.author=am[1];
+  return out;
+}
+
+// 기존 월간 생성 코드와의 호환용 별칭
+function segmentMassBlock(text){ return parseLiturgicalText(text); }
+function calendarNameForKey(key){
+  const [y,m,d]=key.split('-').map(Number);
+  const rows=sharedCalendar();
+  const r=rows.find(x=>x.day===d);
+  return r?`${y}년 ${m}월 ${d}일 매일미사 ${r.name}`:`${y}년 ${m}월 ${d}일 매일미사`;
+}
+
+function determinePostType(base,titleRoles,seg){
+  // 결과 관리에서는 5개 카테고리를 엄격히 분리한다.
+  if(/대축일\s*후|축일\s*후/.test(base)) return '연중';
+  if(/대축일/.test(base)) return '대축일';
+  if(/주일/.test(base)) return '주일';
+  // 대축일을 먼저 검사해야 '축일'에 잘못 포함되지 않는다.
+  if(/축일/.test(base)) return '축일';
+  if(/기념/.test(base)) return '기념일';
+  // 한국 전례의 특수일 중 주일/대축일 형식이 제목 목록에서 명시된 경우
+  if(titleRoles.has('psalm') || titleRoles.has('second')) return '대축일';
+  if(/한가위|재의\s*수요일|성주간|성금요일/.test(base)) return '축일';
+  return '연중';
+}
+
+function ruleGroupFor(day){
+  if(day.type==='주일' || day.type==='대축일') return '주일/대축일';
+  if(day.type==='기념일' || day.type==='축일') return '기념/축일';
+  return '연중';
+}
+
+function expectedRolesFor(day){
+  const group=ruleGroupFor(day);
+  if(group==='주일/대축일') return ['first','psalm','second','gospel','reflection'];
+  if(group==='기념/축일'){
+    const arr=['first'];
+    if(day.titleRoles.has('second') || day.seg.second.length) arr.push('second');
+    arr.push('gospel','reflection');
+    return arr;
+  }
+  return ['first','gospel','reflection'];
+}
+
+function categoryClass(type){
+  return ({'연중':'ordinary','기념일':'memorial','축일':'feast','주일':'sunday','대축일':'solemnity'})[type]||'warn';
+}
+
+function analyzeMassSource(){
+  if(missing().length||!$('rawText').value.trim()||!$('publishTitles').value.trim()){toast('A의 전례력 및 B의 Word 원문과 발행 제목을 먼저 준비하세요.');return false;}
+  const titleMap=parsePublishTitles($('publishTitles').value);
+  const blocks=splitMonthlySource($('rawText').value,titleMap);
+  const expectedMonth=`${s.year}-${pad2(s.month)}-`; if(Object.keys(titleMap).some(k=>!k.startsWith(expectedMonth)) || [...$('rawText').value.matchAll(/===DATE:(\d{4})(\d{2})\d{2}===/g)].some(m=>+m[1]!==s.year||+m[2]!==s.month)){toast('Word 또는 발행 제목의 연도·월이 현재 작업 월과 다릅니다.');return false;} if(!blocks.length){toast('현재 월에 해당하는 날짜별 원문이 없습니다.');return false;} const blockMap=new Map(blocks.map(b=>[b.key,b]));
+  const titleKeys=Object.keys(titleMap).sort();
+
+  if(!blocks.length && !titleKeys.length){
+    alert('날짜별 원문과 발행 제목을 찾지 못했습니다. 5-1 Word 원문과 5-2 제목 목록을 확인해주세요.');
+    return false;
+  }
+
+  const allKeys=[...blockMap.keys()].filter(k=>blockMap.get(k)?.text?.trim()).sort(); if(!allKeys.length){toast('본문이 있는 날짜가 없습니다.');return false;}
+  massDays=allKeys.map(key=>{
+    const b=blockMap.get(key) || {key,text:'',source:'missing'};
+    const seg=segmentMassBlock(b.text);
+    const meta=titleMap[key]||null;
+    const base=meta?.base || calendarNameForKey(key);
+    const titleRoles=meta?.roles || new Set();
+    const labels=meta?.labels || {};
+    const type=determinePostType(base,titleRoles,seg);
+    const day={key,base,titleRoles,labels,type,seg,raw:b.text,sourceFound:!!b.text,sourceMethod:b.source};
+    day.expected=expectedRolesFor(day);
+    day.missing=day.expected.filter(r=>!seg[r]?.length);
+    day.introMissing=ruleGroupFor(day)!=='연중' && !seg.intro.length;
+    return day;
+  }).sort((a,b)=>a.key.localeCompare(b.key));
+
+  const sel=$('postSelect');
+  sel.innerHTML='<option value="">날짜를 선택하세요.</option>'+massDays.map(d=>`<option value="${d.key}">${d.key} · ${escapeHtml(d.type)}</option>`).join('');
+
+  massPosts=[];
+  resultCategory='전체';
+  selectedPostKeys.clear();
+  updateCategoryCounts();
+  inspectLoadedSource();
+  if(massDays[0]){sel.value=massDays[0].key;showSelectedPost()}
+  return true;
+}
+
+function buildAllDailyHtml(){
+  const ok=analyzeMassSource();
+  if(!ok || !massDays.length) return;
+  massPosts=massDays.map(day=>({day,html:generatePost(day),missingImages:missingImageRoles(day)}));
+  updateCategoryCounts();
+  renderCategoryResults();
+  renderResultManager();
+
+  const sourceFound=massDays.filter(d=>d.sourceFound).length;
+  const ready=massPosts.filter(p=>!p.day.missing.length&&!p.day.introMissing).length;
+  const titleDays=Object.keys(parsePublishTitles($('publishTitles').value)).length;
+  if($('analysisSummary')) $('analysisSummary').innerHTML=`<b>${massPosts.length}일 HTML 생성 완료</b> · Word 날짜 연결 ${sourceFound}/${days()}일 · 미수집 ${days()-sourceFound}일(생성 제외) · 제목 적용 ${titleDays||0}일 · 필수 원문 인식 ${ready}/${massDays.length}일<br><span class="mini">각 날짜 카드의 [HTML 복사] 버튼을 누르면 그 날짜의 완성코드가 바로 복사됩니다.</span>`;
+}
+
+function roleFromHeading(title,level){
+  const t=stripTags(title);
+  if(level==='2') return 'thumb';
+  if(/제1독서/.test(t)) return 'first';
+  if(/화답송/.test(t)) return 'psalm';
+  if(/제2독서/.test(t)) return 'second';
+  if(/복음/.test(t) && !/복음\s*환호송/.test(t)) return 'gospel';
+  if(/오늘의\s*묵상/.test(t)) return 'reflection';
+  return null;
+}
+
+function extractImageTemplates(){
+  const src=normalizePastedHtml($('imageSampleHtml').value);
+  imageCommon={}; imageByDate={};
+  const re=/<h([23])[^>]*>([\s\S]*?)<\/h\1>\s*<p[^>]*>\s*(\[##_Image\|[\s\S]*?_##\])\s*<\/p>/gi;
+  let m,count=0;
+  while((m=re.exec(src))){
+    const title=stripTags(m[2]);
+    const role=roleFromHeading(m[2],m[1]); if(!role) continue;
+    const dm=title.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+    const token=m[3].trim();
+    if(dm){
+      const key=makeDateKey(+dm[1],+dm[2],+dm[3]);
+      imageByDate[key]=imageByDate[key]||{};
+      imageByDate[key][role]=token;
+    }
+    if(!imageCommon[role]) imageCommon[role]=token;
+    count++;
+  }
+  const idMap={thumb:'imgTokenThumb',first:'imgTokenFirst',psalm:'imgTokenPsalm',second:'imgTokenSecond',gospel:'imgTokenGospel',reflection:'imgTokenReflection'};
+  Object.entries(idMap).forEach(([r,id])=>{if(imageCommon[r]) $(id).value=imageCommon[r]});
+  $('imageTemplateStatus').innerText=`추출 ${count}개\n`+Object.keys(idMap).map(r=>`${MASS_ROLE_LABELS[r]}: ${imageCommon[r]?'연결됨':'없음'}`).join('\n')+`\n날짜별 고유 태그: ${Object.keys(imageByDate).length}일`;
+}
+
+function manualImageToken(role){
+  const map={thumb:'imgTokenThumb',first:'imgTokenFirst',psalm:'imgTokenPsalm',second:'imgTokenSecond',gospel:'imgTokenGospel',reflection:'imgTokenReflection'};
+  return $(map[role])?.value.trim()||'';
+}
+
+function imageTokenFor(day,role,title){
+  let token=imageByDate[day.key]?.[role] || manualImageToken(role) || imageCommon[role] || '';
+  if(!token) return '';
+  const alt=String(title).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+  if(/"alt"\s*:/.test(token)) token=token.replace(/"alt"\s*:\s*"[^"]*"/,`"alt":"${alt}"`);
+  else if(/"filename"\s*:/.test(token)) token=token.replace(/"filename"\s*:/,`"alt":"${alt}","filename":`);
+  else token=token.replace(/}\s*_##\]$/,`,"alt":"${alt}"}_##]`);
+  return token;
+}
+
+function getSectionImage(day,role,title){ return imageTokenFor(day,role,title); }
+
+function imageParagraph(day,role,title){
+  const token=getSectionImage(day,role,title);
+  return token?`<p>${token}</p>`:'';
+}
+
+function renderAd(){return $('adCode').value.trim()}
+function adBlock(){return renderAd()}
+function gapHtml(){const n=Math.max(0,Math.min(6,+$('gapCount').value||0));return Array.from({length:n},()=>'<p data-ke-size="size16">&nbsp;</p>').join('\n')}
+function introGapHtml(){const n=Math.max(0,Math.min(6,+$('gapCount').value||0));return Array.from({length:n},()=>'<p class="han" style="text-align: justify;" data-ke-size="size16">&nbsp;</p>').join('\n')}
+function sectionBreak(){return [adBlock(),gapHtml()].filter(Boolean).join('\n')}
+function introSectionBreak(){return [adBlock(),introGapHtml()].filter(Boolean).join('\n')}
+function ordinaryTopBreak(){return [adBlock(),'<p data-ke-size="size16">&nbsp;</p>'].filter(Boolean).join('\n')}
+
+function cleanAngleHighlight(s){
+  const t=String(s||'').trim();
+  if(/^<[^<>]+>$/.test(t)) return t.slice(1,-1).trim();
+  return t;
+}
+
+function splitSourceLine(line){
+  const s=String(line||'').trim();
+  const marker=s.includes('거룩한 복음입니다.')?'거룩한 복음입니다.':'말씀입니다.';
+  const idx=s.indexOf(marker);
+  if(idx<0) return {source:s,ref:''};
+  const end=idx+marker.length;
+  return {source:s.slice(0,end).trim(),ref:s.slice(end).trim()};
+}
+
+function findVerseMatches(text){
+  const s=String(text||'');
+  const re=/(?:\d{1,3},)?\d{1,3}[ㄱ-ㅎ]?/g;
+  const found=[];
+  let m;
+  while((m=re.exec(s))){
+    const token=m[0], prev=m.index>0?s[m.index-1]:'', next=s[m.index+token.length]||'';
+    // 괄호 안 성경 인용, 연도·일반 숫자 등은 절 번호로 오인하지 않는다.
+    if(prev==='(' || prev==='[' || /[0-9]/.test(prev) || /[0-9]/.test(next)) continue;
+    const nums=token.replace(/[ㄱ-ㅎ]/g,'').split(',').map(Number);
+    if(nums.some(n=>!Number.isFinite(n)||n>176)) continue;
+    if(prev && !/[\s,.!?…“”'’\";:]/.test(prev)) continue;
+    if(next && !/[\s가-힣A-Za-z“”'’\"(]/.test(next)) continue;
+    found.push({index:m.index,token});
+  }
+  return found;
+}
+
+function formatBibleVerses(text){
+  const s=String(text||'').trim();
+  if(!s) return '';
+  const matches=findVerseMatches(s);
+  if(!matches.length) return `<p class="han" style="text-align: justify;" data-ke-size="size16">${escapeHtml(s)}</p>`;
+  const out=[];
+  for(let i=0;i<matches.length;i++){
+    const m=matches[i];
+    const start=i===0?0:m.index;
+    const end=matches[i+1]?.index ?? s.length;
+    let prefix=i===0?s.slice(0,m.index):'';
+    let rest=s.slice(m.index+m.token.length,end);
+    if(prefix && !/\s$/.test(prefix)) prefix += ' ';
+    rest=rest.replace(/^\s*/,'');
+    out.push(`<p class="han" style="text-align: justify;" data-ke-size="size16">${i===0?escapeHtml(prefix):''}<b><span class="gmart" style="color:#fb85a3;">${escapeHtml(m.token)}</span></b>${rest?' '+escapeHtml(rest):''}</p>`);
+  }
+  return out.join('\n');
+}
+
+function splitReadingResponse(text){
+  const s=String(text||'');
+  const idx=s.indexOf('주님의 말씀입니다.');
+  if(idx<0) return {body:s.trim(),tail:''};
+  const body=s.slice(0,idx).trim();
+  let after=s.slice(idx+'주님의 말씀입니다.'.length).trim();
+  after=after.replace(/^◎\s*(?:하느님,\s*감사합니다\.|그리스도님,\s*찬미합니다\.)\s*/,'').trim();
+  return {body,tail:after};
+}
+
+function renderReading(lines,kind='first'){
+  const arr=(lines||[]).map(x=>x.trim()).filter(Boolean); if(!arr.length) return '';
+  const hiIdx=arr.findIndex(x=>/^<[^<>]+>$/.test(x));
+  const srcIdx=arr.findIndex(x=>/^[▥✠]/.test(x));
+  const html=[];
+  if(hiIdx>=0){
+    const cls=kind==='gospel'?' class="han"':'';
+    const align=kind==='gospel'?'left':'justify';
+    html.push(`<p${cls} style="text-align: ${align};" data-ke-size="size16"><span style="color: #fb85a3;" class="gmart"><b>${escapeHtml(cleanAngleHighlight(arr[hiIdx]))}</b></span></p>`);
+  }
+  let bodyStart=srcIdx>=0?srcIdx+1:Math.max(0,hiIdx+1);
+  if(srcIdx>=0){
+    const sr=splitSourceLine(arr[srcIdx]);
+    let ref=sr.ref;
+    if(!ref && arr[srcIdx+1] && /^[0-9][0-9,.\-―–ㄱ-ㅎ\s]*$/.test(arr[srcIdx+1])){
+      ref=arr[srcIdx+1].trim(); bodyStart=srcIdx+2;
+    }
+    const align=kind==='gospel'?'left':'justify';
+    html.push(`<p class="bon" style="text-align: ${align};" data-ke-size="size16"><span style="color: #666666;" class="bon"> <b>${escapeHtml(sr.source)}${ref?` <span style="font-family: 'Noto Sans Demilight', 'Noto Sans KR';">${escapeHtml(ref)}</span>`:''}</b> </span></p>`);
+  }
+
+  const bodyParts=arr.slice(bodyStart).filter((_,i)=>bodyStart+i!==hiIdx);
+  const split=splitReadingResponse(bodyParts.join('\n'));
+  if(split.body) html.push(formatBibleVerses(split.body));
+  const thanks=kind==='gospel'?'◎ 그리스도님, 찬미합니다.':'◎ 하느님, 감사합니다.';
+  html.push(`<p class="chung" style="text-align: justify; color: #000000;" data-ke-size="size16"><span class="chung" style="text-align: justify; color: #000000;"><b>주님의 말씀입니다.</b> <b>${thanks}</b></span></p>`);
+  if(split.tail) html.push(`<p class="han" style="text-align: justify;" data-ke-size="size16">${escapeHtml(split.tail)}</p>`);
+  return html.join('\n');
+}
+
+function renderGospel(lines){ return renderReading(lines,'gospel'); }
+
+function splitMeditationParagraphs(text){
+  const s=String(text||'').trim(); if(!s) return [];
+  // 원문 글자는 그대로 두고 문단 경계만 보강한다.
+  const marker='(?:오늘(?:은|의| 독서| 복음)|기도는|우리는|그런데|그러나|따라서|그러기에|무엇보다|이처럼|이러한|결국|한편|다시|특히|성인처럼|예수님께서는)';
+  const re=new RegExp(`(?<=[.!?…””])(?=${marker})`,'g');
+  return s.split(re).map(x=>x.trim()).filter(Boolean);
+}
+
+function renderInvitation(lines){
+  return (lines||[]).map(x=>x.trim()).filter(Boolean).map(x=>`<p class="han" style="text-align: justify;" data-ke-size="size16"><span style="color: #666666;" class="han"> <b>${escapeHtml(x)}</b> </span></p>`).join('\n');
+}
+
+function renderMeditation(lines){
+  let source=(lines||[]).map(x=>x.trim()).filter(Boolean);
+  if(source.length===1) source=splitMeditationParagraphs(source[0]);
+  const joined=source.join('\n');
+  const authorMatch=joined.match(/(\([^()\n]{1,100}신부(?:님)?\))\s*$/);
+  const author=authorMatch?authorMatch[1]:'';
+  if(author){
+    const last=source.length-1;
+    source[last]=source[last].replace(new RegExp(author.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$'),'');
+  }
+  return source.map((raw,i)=>{
+    const suffix=(i===source.length-1 && author)?`<span style="color: #3fd9b4;" class="gmart"><b>${escapeHtml(author)}</b></span>`:'';
+    return `<p class="bon" style="text-align: justify;" data-ke-size="size16">${escapeHtml(raw)}${suffix}</p>`;
+  }).join('\n');
+}
+
+// 기존 이름 호환
+function verseParagraphs(line){ const h=formatBibleVerses(line); return h?h.split('\n'):[]; }
+function renderIntro(lines){ return renderInvitation(lines); }
+function renderReflection(lines){ return renderMeditation(lines); }
+function renderPsalm(lines){
+  const arr=(lines||[]).map(x=>x.trim()).filter(Boolean); if(!arr.length) return '';
+  const joined=arr.join(' ');
+  const firstSymbol=Math.min(...['◎','○'].map(ch=>{const i=joined.indexOf(ch);return i<0?1e9:i}));
+  const source=(firstSymbol===1e9?joined:joined.slice(0,firstSymbol)).trim();
+  let rest=(firstSymbol===1e9?'':joined.slice(firstSymbol)).trim();
+  let html=[];
+  if(source) html.push(`<p data-ke-size="size16"><span style="color: #333333;" class="gmart"><b>${escapeHtml(source)}</b></span></p>`);
+  if(rest.startsWith('◎')){
+    const idx=rest.indexOf('○');
+    const resp=(idx<0?rest:rest.slice(0,idx)).trim();
+    html.push(`<p style="text-align: justify;" data-ke-size="size16"><span style="color: #fb85a3;" class="chung"><b>${escapeHtml(resp)}</b></span></p>`);
+    rest=idx<0?'':rest.slice(idx);
+  }
+  const verses=rest.split(/(?=○)/).map(x=>x.trim()).filter(Boolean);
+  for(let v of verses){
+    let trail=false;
+    if(/◎\s*$/.test(v)){trail=true;v=v.replace(/◎\s*$/,'').trim()}
+    html.push(`<p class="han" style="text-align: justify;" data-ke-size="size16">${escapeHtml(v)}${trail?' <span style="color: #fb85a3;" class="chung"><b>◎</b></span>':''}</p>`);
+  }
+  return html.join('\n');
+}
+
+function renderIntro(lines){
+  return (lines||[]).map(x=>x.trim()).filter(Boolean).map(x=>`<p class="han" style="text-align: justify;" data-ke-size="size16"><span style="color: #666666;" class="han"><b>${escapeHtml(x)}</b></span></p>`).join('\n');
+}
+
+function renderReflection(lines){
+  return (lines||[]).map(x=>x.trim()).filter(Boolean).map(raw=>{
+    const m=raw.match(/(\([^()]{1,80}신부(?:님)?\))\s*$/);
+    if(!m) return `<p class="bon" style="text-align: justify;" data-ke-size="size16">${escapeHtml(raw)}</p>`;
+    const body=raw.slice(0,m.index);
+    return `<p class="bon" style="text-align: justify;" data-ke-size="size16">${escapeHtml(body)}<span style="color: #3fd9b4;" class="gmart"><b>${escapeHtml(m[1])}</b></span></p>`;
+  }).join('\n');
+}
+
+function titleFor(day,role){
+  if(day.labels?.[role]) return day.labels[role];
+  return `${day.base} ${MASS_ROLE_LABELS[role]}`;
+}
+
+function renderSection(day,role){
+  const title=titleFor(day,role);
+  let content='';
+  if(role==='psalm') content=renderPsalm(day.seg.psalm);
+  else if(role==='reflection') content=renderMeditation(day.seg.reflection);
+  else if(role==='gospel') content=renderGospel(day.seg.gospel);
+  else content=renderReading(day.seg[role],role);
+  if(!content) return '';
+  const heading=role==='reflection'
+    ? `<h3 style="color: #000000; text-align: start;" data-ke-size="size23"><b>${escapeHtml(title)}</b></h3>`
+    : `<h3 data-ke-size="size23"><b>${escapeHtml(title)}</b></h3>`;
+  const tail=role==='reflection'?adBlock():sectionBreak();
+  return [heading,imageParagraph(day,role,title),content,tail].filter(Boolean).join('\n');
+}
+
+function renderHeader(day){
+  const topTitle=day.labels?.reflection || `${day.base} 오늘의 묵상`;
+  return [`<h2 style="text-align: center;" data-ke-size="size26"><b>${escapeHtml(topTitle)}</b></h2>`,imageParagraph(day,'thumb',topTitle)].filter(Boolean).join('\n');
+}
+
+function generatePost(day){
+  const parts=[renderHeader(day)];
+  const hasIntro=ruleGroupFor(day)!=='연중' && day.seg.intro.length;
+  if(hasIntro) parts.push(renderInvitation(day.seg.intro));
+  parts.push(hasIntro?introSectionBreak():ordinaryTopBreak());
+  for(const role of expectedRolesFor(day)){
+    const sec=renderSection(day,role); if(sec) parts.push(sec);
+  }
+  return parts.filter(Boolean).join('\n');
+}
+
+function makeSingleDayObject(){
+  const raw=$('singleRawText').value.trim();
+  const base=$('singleBaseTitle').value.trim();
+  if(!raw || !base) return null;
+  const dm=base.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+  const key=dm?makeDateKey(+dm[1],+dm[2],+dm[3]):makeDateKey(+$('year').value,+$('month').value,1);
+  const seg=parseLiturgicalText(raw);
+  const titleRoles=new Set();
+  ['first','psalm','second','gospel','reflection'].forEach(r=>{if(seg[r]?.length) titleRoles.add(r)});
+  let type=$('singleType').value;
+  if(type==='auto') type=determinePostType(base,titleRoles,seg);
+  const labels={};
+  ['first','psalm','second','gospel','reflection'].forEach(r=>labels[r]=`${base} ${MASS_ROLE_LABELS[r]}`);
+  return {key,base,titleRoles,labels,type,seg,raw,sourceFound:true,sourceMethod:'manual',expected:[]};
+}
+
+function convertSingleMass(){
+  const day=makeSingleDayObject();
+  if(!day){alert('발행용 기본 제목과 하루치 원문을 모두 입력해주세요.');return;}
+  day.expected=expectedRolesFor(day);
+  day.missing=day.expected.filter(r=>!day.seg[r]?.length);
+  day.introMissing=ruleGroupFor(day)!=='연중'&&!day.seg.intro.length;
+  const html=generatePost(day);
+  $('singleHtmlOutput').value=html;
+  const found=['intro','first','psalm','second','gospel','reflection'].filter(r=>day.seg[r]?.length).map(r=>r==='intro'?'초대문':MASS_ROLE_LABELS[r]);
+  $('singleParseStatus').innerHTML=`<b>${escapeHtml(day.type)} 변환 완료</b> · 인식: ${escapeHtml(found.join(', ')||'없음')}${day.missing.length?` · <span style="color:#a33">누락: ${escapeHtml(day.missing.map(r=>MASS_ROLE_LABELS[r]).join(', '))}</span>`:''}`;
+  updateSinglePreview(html);
+  showSingleOutputTab('code');
+}
+
+function copySingleHtml(){
+  const v=$('singleHtmlOutput').value; if(!v){alert('먼저 HTML 변환을 해주세요.');return;}
+  copy(v);
+}
+
+function clearSingleConverter(){
+  $('singleRawText').value=''; $('singleBaseTitle').value=''; $('singleHtmlOutput').value='';
+  $('singleParseStatus').innerText='원문을 붙여넣고 [HTML 변환]을 누르세요.';
+  $('singlePreview').srcdoc=''; showSingleOutputTab('code');
+}
+
+function updateSinglePreview(html){
+  const visual=String(html||'').replace(/<p>\s*\[##_Image\|[\s\S]*?_##\]\s*<\/p>/g,'<div style="padding:18px;margin:8px 0;border:1px dashed #bbb;text-align:center;color:#777">[티스토리 이미지 영역]</div>');
+  $('singlePreview').srcdoc=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,'Noto Sans KR',sans-serif;padding:24px;line-height:1.75;color:#222}h2{text-align:center;font-size:24px}h3{margin-top:32px;font-size:20px}.han,.bon{font-size:16px}.gmart{font-weight:inherit}</style>
+<style id="huemint-theme">
+:root{
+  --ink:#292b40;
+  --muted:#59607b;
+  --line:#d8ddf3;
+  --green:#5065ec;
+  --paper:#fbfffb;
+  --white:#ffffff;
+  --warn:#c24d5f;
+  --panel:#ffffff;
+  --soft:#eef1ff;
+  --purple:#eef1ff;
+  --deep:#292b40;
+  --text:#292b40;
+  --shadow:0 18px 44px rgba(41,43,64,.10);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(circle at 8% 12%, rgba(80,101,236,.10), transparent 20%),
+    radial-gradient(circle at 90% 8%, rgba(244,83,111,.11), transparent 18%),
+    radial-gradient(circle at 82% 88%, rgba(80,101,236,.08), transparent 20%),
+    linear-gradient(180deg,#fbfffb 0%,#f6f8ff 52%,#fff8fa 100%);
+  color:var(--ink);
+}
+header{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg, rgba(80,101,236,.12), rgba(244,83,111,.12) 68%, rgba(251,255,251,.92));
+  border-bottom:1px solid rgba(80,101,236,.14);
+}
+header::before{
+  content:""; position:absolute; inset:auto -80px -35px auto; width:420px; height:420px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(251,255,251,.95) 0 18%, transparent 19%),
+    radial-gradient(circle at 72% 68%, rgba(41,43,64,.93) 0 12%, transparent 13%),
+    linear-gradient(135deg, transparent 0 48%, rgba(244,83,111,.95) 48% 100%);
+  opacity:.10; transform:rotate(-8deg); pointer-events:none;
+}
+header::after{
+  content:"H U E M I N T"; position:absolute; right:28px; top:22px;
+  font-size:12px; letter-spacing:8px; font-weight:800;
+  color:rgba(41,43,64,.20);
+}
+header .wrap{position:relative; z-index:1;}
+.eyebrow{color:#5065ec; letter-spacing:2.4px; font-weight:800;}
+h1{color:#292b40; font-size:34px;}
+h2,h3{color:#292b40;}
+.muted, small, .status{color:#5c637b;}
+a{color:#5065ec;}
+button{
+  border:1px solid #d7dcf7; border-radius:12px; padding:10px 15px;
+  background:#fff; color:#292b40; font-weight:700;
+  box-shadow:0 6px 18px rgba(41,43,64,.05);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+button:hover{border-color:#5065ec; transform:translateY(-1px); box-shadow:0 10px 22px rgba(80,101,236,.10);}
+button.primary, .legacy .primary{
+  background:linear-gradient(135deg,#5065ec 0%, #6f7fff 100%);
+  color:#fff; border-color:#5065ec;
+  box-shadow:0 12px 26px rgba(80,101,236,.24);
+}
+button.primary:hover, .legacy .primary:hover{border-color:#5065ec;}
+nav button.active{
+  background:linear-gradient(135deg,#292b40 0%, #3c4264 100%);
+  color:#fff; border-color:#292b40;
+  box-shadow:0 12px 24px rgba(41,43,64,.20);
+}
+nav button small{color:#707896;}
+nav button.active small{color:#dfe4ff;}
+.panel,.legacy .card,.legacy .category-panel,.legacy .manager-actions,.legacy .stat,.legacy details,.legacy .resultitem,.legacy .day-code-card,.legacy .statusrow,.legacy .catstat{
+  background:rgba(255,255,255,.90);
+  border:1px solid rgba(80,101,236,.12);
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.panel.common{background:linear-gradient(135deg, rgba(255,255,255,.92), rgba(246,248,255,.95));}
+.note{background:linear-gradient(135deg, rgba(80,101,236,.09), rgba(244,83,111,.08)); border-left:4px solid #5065ec; color:#37405f;}
+input:not([type=checkbox]):not([type=color]), textarea, select, .legacy input, .legacy textarea, .legacy select{
+  background:#ffffff; border:1px solid #d9ddf5; border-radius:12px; color:#292b40;
+}
+input:focus, textarea:focus, select:focus, .legacy input:focus, .legacy textarea:focus, .legacy select:focus{
+  outline:0; border-color:#5065ec; box-shadow:0 0 0 4px rgba(80,101,236,.12);
+}
+.tablewrap{border:1px solid #d7ddf6; border-radius:14px; background:rgba(255,255,255,.82);}
+th{background:linear-gradient(135deg, rgba(80,101,236,.10), rgba(244,83,111,.07)); color:#2d3451;}
+pre{background:#f4f6ff; color:#313753; border:1px solid #dce1f7; border-radius:14px;}
+.code, .legacy pre{background:#292b40; color:#f7f8ff; border:1px solid #373a56;}
+.preview{background:linear-gradient(135deg,#f6f7ff,#fff9fb); border:1px solid #dfe4fa; border-radius:16px;}
+.good{color:#5065ec;}
+.bad{color:#d44f6a;}
+.toast{background:#292b40; color:#fbfffb; border-radius:14px; box-shadow:0 12px 28px rgba(41,43,64,.22);}
+footer{color:#7b8098;}
+.steps button.current{
+  background:linear-gradient(135deg,#f4536f 0%, #ff7490 100%); color:#fff; border-color:#f4536f;
+  box-shadow:0 10px 24px rgba(244,83,111,.20);
+}
+.steps button{border-radius:999px;}
+.legacy .soft{background:#fce8ee; color:#8b3f56;}
+.legacy .green{background:#edf1ff; color:#4a5dde;}
+.legacy .purple{background:#eef0ff; color:#5a65b4;}
+.legacy .notice,.legacy .codehelp,.legacy .source-status{background:linear-gradient(135deg,#fff8fa,#f7f8ff); border-color:#e1d9f5;}
+.legacy .drop{background:linear-gradient(135deg,#fff9fb,#f4f6ff); border-color:#cfd6fa;}
+.legacy .catbtn{background:#fff; color:#4e5674; border:1px solid #d9ddf5;}
+.legacy .catbtn.active{background:linear-gradient(135deg,#5065ec,#6e80ff); color:#fff; border-color:#5065ec;}
+.legacy .resultitem:hover{border-color:#5065ec;}
+.legacy .checkone{accent-color:#f4536f;}
+.legacy .tag.ok,.legacy .tag.ordinary{background:#edf2ff; color:#4c5eda;}
+.legacy .tag.memorial{background:#ffeaf0; color:#b24b69;}
+.legacy .tag.feast,.legacy .tag.warn{background:#fff0f4; color:#c14c67;}
+.legacy .tag.sunday{background:#eef1ff; color:#5367df;}
+.legacy .tag.solemnity,.legacy .tag.bad{background:#ffe2e8; color:#c04763;}
+#colorPalettePreview{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0;}
+.color-chip{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; background:#fff; border:1px solid #dde1f6; font-size:12px; color:#3f4562;}
+.color-dot{width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.06);}
+</style>
+
+</head><body>${visual}</body></html>`;
+}
+
+function showSingleOutputTab(tab){
+  $('singleHtmlOutput').style.display=tab==='code'?'block':'none';
+  $('singlePreview').style.display=tab==='preview'?'block':'none';
+}
+
+function missingImageRoles(day){
+  const roles=['thumb',...expectedRolesFor(day)];
+  return roles.filter(r=>!imageTokenFor(day,r,r==='thumb'?(day.labels?.reflection||`${day.base} 오늘의 묵상`):titleFor(day,r)));
+}
+
+function generateAllPosts(){
+  buildAllDailyHtml();
+}
+
+function postsReady(){
+  if(!massDays.length){
+    const ok=analyzeMassSource();
+    if(!ok) return [];
+  }
+  if(!massPosts.length) massPosts=massDays.map(day=>({day,html:generatePost(day),missingImages:missingImageRoles(day)}));
+  return massPosts;
+}
+
+function categoryCounts(){
+  const counts={'연중':0,'기념일':0,'축일':0,'주일':0,'대축일':0};
+  massDays.forEach(d=>{ if(counts[d.type]!==undefined) counts[d.type]++; });
+  return counts;
+}
+
+function updateCategoryCounts(){
+  const c=categoryCounts();
+  const ids={
+    '연중':['countOrdinary','filterCountOrdinary'],
+    '기념일':['countMemorial','filterCountMemorial'],
+    '축일':['countFeast','filterCountFeast'],
+    '주일':['countSunday','filterCountSunday'],
+    '대축일':['countSolemnity','filterCountSolemnity']
+  };
+  Object.entries(ids).forEach(([k,arr])=>arr.forEach(id=>{if($(id)) $(id).innerText=c[k]}));
+  if($('filterCountAll')) $('filterCountAll').innerText=massDays.length;
+}
+
+function categoryPosts(category){
+  return postsReady().filter(p=>p.day.type===category);
+}
+
+function renderCategoryResults(){
+  if(!$('categoryResults')) return;
+  const categories=['연중','기념일','축일','주일','대축일'];
+  $('categoryResults').innerHTML=categories.map(category=>{
+    const posts=categoryPosts(category);
+    const cards=posts.length?posts.map(p=>{
+      const d=p.day;
+      const issues=[];
+      if(!d.sourceFound) issues.push('Word 원문 날짜 연결 안 됨');
+      if(d.missing.length) issues.push('누락: '+d.missing.map(r=>MASS_ROLE_LABELS[r]).join(', '));
+      if(d.introMissing) issues.push('초대문 확인');
+      const status=issues.length?issues.join(' · '):'완성코드 생성됨';
+      const shortTitle=d.base.replace(/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s*매일미사\s*/, '');
+      return `<div class="day-code-card">
+        <div class="day-code-top">
+          <div class="rdate">${d.key.slice(5)}</div>
+          <span class="tag ${categoryClass(d.type)}">${escapeHtml(d.type)}</span>
+          <div class="day-code-title"><b>${escapeHtml(shortTitle)}</b><div>${escapeHtml(status)}</div></div>
+          <div class="day-code-actions">
+            <button class="primary" onclick="copyPostByKey('${d.key}')">HTML 복사</button>
+            <button class="green" onclick="downloadPostByKey('${d.key}')">TXT</button>
+            <button class="soft" onclick="openPost('${d.key}')">상세보기</button>
+          </div>
+        </div>
+        <details>
+          <summary>이 날짜의 완성 HTML 코드 펼치기</summary>
+          <pre class="day-code-pre">${escapeHtml(p.html)}</pre>
+        </details>
+      </div>`;
+    }).join(''):`<div class="empty-cat">해당 카테고리 날짜가 없습니다.</div>`;
+    return `<section class="category-panel">
+      <div class="category-head">
+        <div><h3>${category}</h3><div class="count">${posts.length}일</div></div>
+        <div class="day-code-actions"><button class="soft" onclick="copyCategoryByName('${category}')">${category} 전체 복사</button><button class="purple" onclick="downloadCategoryByName('${category}')">${category} ZIP</button></div>
+      </div>
+      <div class="day-code-list">${cards}</div>
+    </section>`;
+  }).join('');
+}
+
+function copyCategoryByName(category){
+  const posts=categoryPosts(category);
+  if(!posts.length){alert(category+' 결과가 없습니다.');return;}
+  copy(posts.map(p=>`<!-- ${p.day.key} · ${p.day.type} -->\n${p.html}`).join('\n\n'));
+}
+
+async function downloadCategoryByName(category){
+  const posts=categoryPosts(category);
+  if(!posts.length){alert(category+' 결과가 없습니다.');return;}
+  await zipPosts(posts,`말씀과함께_${category}_${$('year').value}년_${$('month').value}월.zip`);
+}
+
+function visibleResultPosts(){
+  const all=postsReady();
+  return resultCategory==='전체'?all:all.filter(p=>p.day.type===resultCategory);
+}
+
+function setResultCategory(category){
+  resultCategory=category;
+  document.querySelectorAll('#categoryBar .catbtn').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
+  renderResultManager();
+}
+
+function postStatusText(p){
+  const msgs=[];
+  if(p.day.missing.length) msgs.push('원문 '+p.day.missing.map(r=>MASS_ROLE_LABELS[r]).join('/'));
+  if(p.day.introMissing) msgs.push('초대문');
+  if(p.missingImages?.length) msgs.push('이미지 '+p.missingImages.map(r=>MASS_ROLE_LABELS[r]).join('/'));
+  return msgs.length?'확인: '+msgs.join(' · '):'준비 완료';
+}
+
+function renderResultManager(){
+  if(!$('resultManager')) return;
+  const posts=visibleResultPosts();
+  if(!massDays.length){$('resultManager').innerHTML='<div class="hint">먼저 날짜별 원문을 분석해주세요.</div>';updateSelectedCount();return;}
+  if(!posts.length){$('resultManager').innerHTML='<div class="hint">이 카테고리에 해당하는 날짜가 없습니다.</div>';updateSelectedCount();return;}
+  $('resultManager').innerHTML=posts.map(p=>{
+    const d=p.day, checked=selectedPostKeys.has(d.key)?'checked':'';
+    const ok=!(d.missing.length||d.introMissing||(p.missingImages||[]).length);
+    return `<div class="resultitem">
+      <input class="checkone" type="checkbox" data-key="${d.key}" ${checked} onchange="togglePostSelection('${d.key}',this.checked)">
+      <div class="rdate">${d.key.slice(5)}</div>
+      <div><span class="tag ${categoryClass(d.type)}">${escapeHtml(d.type)}</span></div>
+      <div class="rtitle"><b>${escapeHtml(d.base.replace(/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일\s*매일미사\s*/,''))}</b><div class="rmeta">${escapeHtml(postStatusText(p))} · ${ok?'READY':'CHECK'}</div></div>
+      <div class="ractions"><button class="soft" onclick="openPost('${d.key}')">보기</button><button class="primary" onclick="copyPostByKey('${d.key}')">복사</button><button class="green" onclick="downloadPostByKey('${d.key}')">TXT</button></div>
+    </div>`;
+  }).join('');
+  updateSelectedCount();
+}
+
+function togglePostSelection(key,checked){
+  if(checked) selectedPostKeys.add(key); else selectedPostKeys.delete(key);
+  updateSelectedCount();
+}
+
+function updateSelectedCount(){
+  if($('selectedCount')) $('selectedCount').innerText=`선택 ${selectedPostKeys.size}개 · 현재 보기: ${resultCategory}`;
+}
+
+function selectVisibleResults(checked){
+  visibleResultPosts().forEach(p=>{if(checked) selectedPostKeys.add(p.day.key); else selectedPostKeys.delete(p.day.key)});
+  renderResultManager();
+}
+
+function openPost(key){
+  const sel=$('postSelect'); sel.value=key; showSelectedPost();
+  $('generatedHtml')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function copyPostByKey(key){
+  const p=postsReady().find(x=>x.day.key===key); if(!p) return;
+  copy(p.html);
+}
+
+function downloadPostByKey(key){
+  const p=postsReady().find(x=>x.day.key===key); if(!p) return;
+  downloadText(postFileName(p.day),p.html);
+}
+
+function copySelectedPosts(){
+  const posts=postsReady().filter(p=>selectedPostKeys.has(p.day.key));
+  if(!posts.length){alert('복사할 날짜를 체크해주세요.');return;}
+  const joined=posts.map(p=>`<!-- ${p.day.key} · ${p.day.type} -->\n${p.html}`).join('\n\n');
+  copy(joined);
+}
+
+function copyCurrentCategoryPosts(){
+  const posts=visibleResultPosts();
+  if(!posts.length){alert('현재 카테고리에 복사할 결과가 없습니다.');return;}
+  const joined=posts.map(p=>`<!-- ${p.day.key} · ${p.day.type} -->\n${p.html}`).join('\n\n');
+  copy(joined);
+}
+
+async function zipPosts(posts,filename,withFolders=false){
+  if(!posts.length){alert('다운로드할 결과가 없습니다.');return;}
+  if(typeof JSZip==='undefined'){alert('ZIP 라이브러리를 불러오지 못했습니다. 인터넷 연결 후 다시 열어주세요.');return;}
+  const zip=new JSZip();
+  posts.forEach(p=>{
+    const path=withFolders?`${p.day.type}/${postFileName(p.day)}`:postFileName(p.day);
+    zip.file(path,p.html);
+  });
+  const blob=await zip.generateAsync({type:'blob'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+async function downloadSelectedPostsZip(){
+  const posts=postsReady().filter(p=>selectedPostKeys.has(p.day.key));
+  if(!posts.length){alert('다운로드할 날짜를 체크해주세요.');return;}
+  await zipPosts(posts,`말씀과함께_선택_${posts.length}일.zip`);
+}
+
+async function downloadCurrentCategoryZip(){
+  const posts=visibleResultPosts();
+  if(resultCategory==='전체') return zipPosts(posts,`말씀과함께_전체_${$('year').value}년_${$('month').value}월.zip`);
+  return zipPosts(posts,`말씀과함께_${resultCategory}_${$('year').value}년_${$('month').value}월.zip`);
+}
+
+async function downloadCategoryFoldersZip(){
+  const posts=postsReady();
+  await zipPosts(posts,`말씀과함께_5분류_${$('year').value}년_${$('month').value}월.zip`,true);
+}
+
+function showSelectedPost(){
+  const key=$('postSelect').value; if(!key) return;
+  const p=massPosts.find(x=>x.day.key===key);
+  const day=massDays.find(x=>x.key===key); if(!day) return;
+  const html=p?.html || generatePost(day);
+  $('generatedHtml').innerText=html;
+  const missing=day.missing.map(r=>MASS_ROLE_LABELS[r]);
+  const imgs=(p?.missingImages || missingImageRoles(day)).map(r=>MASS_ROLE_LABELS[r]);
+  $('selectedPostMeta').innerHTML=`<b>${escapeHtml(day.type)}</b> · 원문 ${missing.length?`누락: ${escapeHtml(missing.join(', '))}`:'필수 섹션 인식 완료'} · 초대문 ${ruleGroupFor(day)==='연중'?'해당 없음':day.seg.intro.length?'인식됨':'확인 필요'} · 이미지 ${imgs.length?`미연결: ${escapeHtml(imgs.join(', '))}`:'연결 완료'}`;
+}
+
+function safeFileName(s){return s.replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,' ').trim()}
+function postFileName(day){
+  const [y,m,d]=day.key.split('-').map(Number);
+  if($('fileNameMode').value==='full') return safeFileName(`${y}년 ${m}월 ${d}일 ${day.base.replace(/^.*?매일미사\s*/,'')}.txt`);
+  return `${y}년 ${m}월 ${d}일.txt`;
+}
+
+function downloadSelectedPost(){
+  const key=$('postSelect').value; if(!key){alert('날짜를 선택해주세요.');return}
+  const day=massDays.find(x=>x.key===key); if(!day) return;
+  const p=massPosts.find(x=>x.day.key===key);
+  downloadText(postFileName(day),p?.html||generatePost(day));
+}
+
+async function downloadPostsZip(){
+  const posts=postsReady();
+  if(!posts.length) return;
+  const issues=posts.filter(p=>p.day.missing.length || p.day.introMissing || p.missingImages.length);
+  if(issues.length && !confirm(`${issues.length}일에 원문/초대문/이미지 확인 항목이 있습니다. 그래도 ZIP을 만들까요?`)) return;
+  await zipPosts(posts,`말씀과함께_${$('year').value}년_${$('month').value}월_HTML_TXT.zip`);
+}
+
+function titleLines(y,m,rows){
+  let out=[];
+  for(const r of rows){
+    const d=`${y}년 ${m}월 ${r.day}일 매일미사 ${r.name}`;
+    const items=['주일','대축일'].includes(determinePostType(r.name,new Set(),{}))?['오늘의 묵상','제1독서','화답송','제2독서','복음','오늘의 묵상']:['오늘의 묵상','제1독서','복음','오늘의 묵상'];
+    out.push(items.map(x=>`${d} ${x}`).join('\n'));
+  }
+  return out.join('\n\n');
+}
+
+function getSeoRows(){
+  return sharedCalendar();
+}
+
+function makeTitles(){
+  const y=$('seoYear').value, m=$('seoMonth').value, rows=getSeoRows(); if(missing().length){toast('A에서 전례력을 먼저 완성하세요.');return;}
+  $('titleOutput').innerText=titleLines(y,m,rows);
+}
+
+function makeKeywords(){
+  const y=$('seoYear').value, m=$('seoMonth').value, rows=getSeoRows(); if(missing().length){toast('A에서 전례력을 먼저 완성하세요.');return;}
+  $('keywordOutput').innerText=rows.map(r=>`A: ${y}년 ${m}월 ${r.day}일 매일미사 ${r.name} 오늘의 묵상\n키워드: ${y}년 ${m}월 ${r.day}일 매일미사, ${m}월 ${r.day}일 매일미사, 매일묵상 ${m}월 ${r.day}일, ${r.name}, 오늘의 묵상, 매일미사, 가톨릭 미사, 신부님강론, 매일미사 ${y}년 ${m}월 ${r.day}일`).join('\n\n');
+}
+
+function makeSeoPrompt(){
+  const y=$('seoYear').value, m=$('seoMonth').value, cal=$('seoCalendar').value || $('liturgicalClean').value;
+  $('seoPrompt').innerText=`아래 ${y}년 ${m}월 가톨릭 전례력을 기준으로 날짜별 제목 세트와 A/키워드 세트를 작성해줘.\n\n[제목 규칙]\n- 일반 평일/기념일/축일: 오늘의 묵상, 제1독서, 복음, 오늘의 묵상\n- 주일 및 대축일: 오늘의 묵상, 제1독서, 화답송, 제2독서, 복음, 오늘의 묵상\n- 형식: ${y}년 ${m}월 N일 매일미사 [전례명] [항목]\n\n[키워드 규칙]\nA: ${y}년 ${m}월 N일 매일미사 [전례명] 오늘의 묵상\n키워드: ${y}년 ${m}월 N일 매일미사, ${m}월 N일 매일미사, 매일묵상 ${m}월 N일, [전례명], 오늘의 묵상, 매일미사, 가톨릭 미사, 신부님강론, 매일미사 ${y}년 ${m}월 N일\n\n[전례력]\n${cal}`;
+}
+
+function makeImagePrompt(){
+  $('imagePrompt').innerText=`가톨릭 매일미사 콘텐츠용 대표 이미지를 만들어줘.\n날짜: ${$('imgDate').value}\n전례명: ${$('imgMass').value}\n핵심 키워드: ${$('imgKey').value}\n분위기: ${$('imgMood').value}\n비율: ${$('imgRatio').value}\n텍스트: ${$('imgText').value}\n\n요구사항: 과도한 장식 없이 경건하고 정갈하게, 자연광과 절제된 색감, 가톨릭 상징은 필요할 때만 은은하게 사용, 블로그/티스토리 대표 이미지로 사용하기 좋은 구도.`;
+}
+
+function makePsdCode(){
+  $('psdCode').innerText=`from psd_tools import PSDImage\nfrom PIL import Image, ImageDraw, ImageFont\n\n# 1) PSD 템플릿 열기\npsd = PSDImage.open('template.psd')\n\n# 2) PSD를 합성 이미지로 렌더링\nbase = psd.composite().convert('RGB')\n\n# 3) 필요 시 Pillow로 날짜/제목 오버레이\ndraw = ImageDraw.Draw(base)\n# font = ImageFont.truetype('YOUR_FONT.ttf', 54)\n# draw.text((120, 120), '${$('imgDate').value}', font=font, fill='white')\n# draw.text((120, 210), '${$('imgMass').value}', font=font, fill='white')\n\n# 4) 저장\nbase.save('output.jpg', quality=95)\nprint('output.jpg 저장 완료')`;
+}
+
+function copyEl(id){ const el=$(id); copy('value' in el?el.value:el.textContent); }
+function copyCommand(cmd){ copy(cmd); }
+function downloadText(name,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+
+
+let lastKey='',lastCalendar='';
+function clearResults(){massDays=[];massPosts=[];selectedPostKeys.clear();resultCategory='전체';$('categoryResults').replaceChildren();$('resultManager').textContent='원문과 제목을 준비하고 다시 생성하세요.';$('analysisSummary').textContent='아직 생성하지 않았습니다.';$('generatedHtml').textContent='아직 생성된 HTML이 없습니다.';$('postSelect').innerHTML='<option value="">날짜를 선택하세요.</option>';$('selectedPostMeta').textContent='결과 생성 후 상세 확인';updateCategoryCounts();updateSelectedCount();}
+window.syncLegacy=function(){
+ const k=key(), rows=sharedCalendar(), cal=rows.map(r=>`${r.day}: ${r.name}`).join('\n');
+ $('calendarRaw').value=data().raw;$('liturgicalClean').value=cal;$('seoCalendar').value=cal;$('seoYear').value=s.year;$('seoMonth').value=s.month;
+ $('seoStatus').textContent=missing().length?`전례력 ${rows.length}/${days()}일 · A에서 누락을 채우세요.`:`${s.year}년 ${s.month}월 · ${rows.length}일 연결됨`;
+ if(lastKey!==k||lastCalendar!==cal){
+   if(lastKey!==k){$('rawText').value='';$('docxFile').value='';$('singleRawText').value='';$('singleHtmlOutput').value='';$('sourceReadStatus').textContent='현재 월의 Word 원문을 불러오세요.';imageByDate={};imageCommon={};$('imageSampleHtml').value='';$('imgTokenThumb').value='';$('imageTemplateStatus').textContent='현재 월의 이미지 태그를 연결하세요.';}
+   $('publishTitles').value=missing().length?'':titleLines(s.year,s.month,rows);$('publishTitleStatus').textContent=missing().length?'A에서 전례력을 완성하세요.':'공통 전례력에서 발행용 제목 자동 연결 완료';
+   $('titleOutput').textContent='제목 생성 버튼을 누르세요.';$('keywordOutput').textContent='키워드 생성 버튼을 누르세요.';$('seoPrompt').textContent='프롬프트 생성 버튼을 누르세요.';$('pythonCode').textContent=missing().length?'A에서 전례력을 먼저 완성하세요.':extractCode();$('functionCode').textContent='함수 코드 생성 버튼을 누르세요.';clearResults();
+   lastKey=k;lastCalendar=cal;
+ }
+};
+$('makeBoth').onclick=()=>{if(missing().length){toast('A에서 전례력을 먼저 완성하세요.');return;}makeTitles();makeKeywords();makeSeoPrompt();};
+for(const id of ['rawText','publishTitles','imageSampleHtml','imgTokenThumb','imgTokenFirst','imgTokenPsalm','imgTokenSecond','imgTokenGospel','imgTokenReflection','adCode','gapCount']) $(id).addEventListener('input',()=>{clearResults();});
+// Save reusable settings, not the copyrighted monthly text or generated posts.
+const ids=['imgTokenFirst','imgTokenPsalm','imgTokenSecond','imgTokenGospel','imgTokenReflection','adCode','gapCount','fileNameMode'];
+for(const id of ids){if(s.legacySettings&&typeof s.legacySettings[id]==='string')$(id).value=s.legacySettings[id];$(id).addEventListener('change',()=>{(s.legacySettings??={})[id]=$(id).value;save();});}
+
+Object.assign(window,{adBlock,analyzeMassSource,buildAllDailyHtml,calendarNameForKey,categoryClass,categoryCounts,categoryPosts,cleanAngleHighlight,clearSingleConverter,convertSingleMass,copyCategoryByName,copyCommand,copyCurrentCategoryPosts,copyEl,copyPostByKey,copySelectedPosts,copySingleHtml,dedupeBlocks,determinePostType,downloadCategoryByName,downloadCategoryFoldersZip,downloadCurrentCategoryZip,downloadPostByKey,downloadPostsZip,downloadSelectedPost,downloadSelectedPostsZip,downloadText,escapeHtml,expectedRolesFor,extractImageTemplates,fillPublishTitlesFromCalendar,findVerseMatches,formatBibleVerses,gapHtml,generateAllPosts,generatePost,getSectionImage,getSeoRows,imageParagraph,imageTokenFor,inspectLoadedSource,inspectPublishTitles,introGapHtml,introSectionBreak,makeDateKey,makeImagePrompt,makeKeywords,makePsdCode,makePython,makeSeoPrompt,makeSingleDayObject,makeTitles,manualImageToken,missingImageRoles,normalizePastedHtml,openPost,ordinaryTopBreak,pad2,parseLiturgicalText,parseMassHeading,parsePublishTitles,postFileName,postStatusText,postsReady,readDocx,renderAd,renderCategoryResults,renderGospel,renderHeader,renderIntro,renderInvitation,renderMeditation,renderPsalm,renderReading,renderReflection,renderResultManager,renderSection,roleFromHeading,ruleGroupFor,safeFileName,sectionBreak,segmentMassBlock,selectVisibleResults,setResultCategory,showSelectedPost,showSingleOutputTab,splitLegacyMonthlySource,splitMeditationParagraphs,splitMonthlySource,splitReadingResponse,splitSourceLine,stripTags,titleFor,titleLines,togglePostSelection,updateCategoryCounts,updateSelectedCount,updateSinglePreview,verseParagraphs,visibleResultPosts,zipPosts});
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$(b.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}));
+window.syncLegacy();
+})();</script></body></html>
